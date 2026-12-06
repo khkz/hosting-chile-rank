@@ -31,6 +31,7 @@ export type Database = {
           rir_allocation: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           asn: number
           cached_at?: string | null
@@ -71,15 +72,16 @@ export type Database = {
           created_at: string | null
           expires_at: string | null
           id: string
-          results: Json
+          results: NonNullable<Json>
           search_term: string
         }
+        ComputedFields: never
         Insert: {
           cached_at?: string | null
           created_at?: string | null
           expires_at?: string | null
           id?: string
-          results: Json
+          results: NonNullable<Json>
           search_term: string
         }
         Update: {
@@ -87,7 +89,7 @@ export type Database = {
           created_at?: string | null
           expires_at?: string | null
           id?: string
-          results?: Json
+          results?: NonNullable<Json>
           search_term?: string
         }
         Relationships: []
@@ -99,6 +101,7 @@ export type Database = {
           published_at: string
           version: string
         }
+        ComputedFields: never
         Insert: {
           is_current?: boolean
           markdown: string
@@ -136,6 +139,7 @@ export type Database = {
           ttfb_samples: Json | null
           uptime_30d_pct: number | null
         }
+        ComputedFields: never
         Insert: {
           cls?: number | null
           company_id: string
@@ -206,6 +210,7 @@ export type Database = {
           status: string
           total_providers: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           methodology_version?: string
@@ -241,6 +246,7 @@ export type Database = {
           slug: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           badge_image_url?: string | null
           created_at?: string | null
@@ -286,6 +292,7 @@ export type Database = {
           scraped_data: Json | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           complaints_data?: Json | null
@@ -338,6 +345,7 @@ export type Database = {
           tier: Database["public"]["Enums"]["certification_tier"] | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           category_id: string
           company_id: string
@@ -407,6 +415,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           complaint_id: string
           created_at?: string
@@ -450,6 +459,7 @@ export type Database = {
           ip_hash: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           complaint_id: string
           created_at?: string
@@ -492,6 +502,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           contact_date?: string
           contact_type: string
@@ -535,6 +546,7 @@ export type Database = {
           updated_at: string
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -578,6 +590,7 @@ export type Database = {
           verified: boolean
           verified_at: string | null
         }
+        ComputedFields: never
         Insert: {
           aaaa_records?: string[] | null
           cname_records?: Json | null
@@ -635,6 +648,7 @@ export type Database = {
           traffic_estimate: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           analyzed_at?: string
           business_type?: string | null
@@ -685,6 +699,7 @@ export type Database = {
           subcategory: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           confidence_score?: number | null
@@ -730,6 +745,7 @@ export type Database = {
           status: Database["public"]["Enums"]["inquiry_status"] | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           domain_id: string
@@ -792,6 +808,7 @@ export type Database = {
           wayback_last_seen: string | null
           wayback_snapshots: number | null
         }
+        ComputedFields: never
         Insert: {
           ai_category?: string | null
           ai_rationale?: string | null
@@ -858,6 +875,7 @@ export type Database = {
           notify_email: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           auto_sniper_enabled?: boolean | null
           daily_budget?: number | null
@@ -887,6 +905,7 @@ export type Database = {
           trend_date: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           count?: number | null
           created_at?: string
@@ -917,6 +936,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           contacted?: boolean
           created_at?: string
@@ -1023,6 +1043,7 @@ export type Database = {
           website_status: string | null
           year_founded: number | null
         }
+        ComputedFields: never
         Insert: {
           benchmark_enabled?: boolean
           benchmark_target_url?: string | null
@@ -1202,6 +1223,7 @@ export type Database = {
           storage_gb: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           bandwidth?: string | null
           company_id: string
@@ -1260,6 +1282,7 @@ export type Database = {
           updated_at: string
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           comment: string
           created_at?: string
@@ -1327,6 +1350,7 @@ export type Database = {
           verification_proof_url: string | null
           would_recommend: boolean | null
         }
+        ComputedFields: never
         Insert: {
           comment: string
           company_id: string
@@ -1402,6 +1426,7 @@ export type Database = {
           total_jobs_found: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           domain_id: string
@@ -1454,6 +1479,7 @@ export type Database = {
           ttfb_ms: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           asn?: string | null
           asn_org?: string | null
@@ -1518,6 +1544,7 @@ export type Database = {
           tld: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           annual_cost?: number | null
           created_at?: string | null
@@ -1574,6 +1601,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string | null
@@ -1619,6 +1647,7 @@ export type Database = {
           page_size_kb: number | null
           pagespeed_score: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           cumulative_layout_shift?: number | null
@@ -1665,6 +1694,7 @@ export type Database = {
           source_url: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           delta_pct?: number | null
           fetched_at?: string
@@ -1705,6 +1735,7 @@ export type Database = {
           updated_at: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -1745,6 +1776,7 @@ export type Database = {
           verified_at: string | null
           votes_count: number
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           category?: Database["public"]["Enums"]["complaint_category"]
@@ -1815,6 +1847,7 @@ export type Database = {
           sources: Json | null
           texts_extracted: number | null
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -1848,16 +1881,17 @@ export type Database = {
           cached_at: string | null
           created_at: string | null
           domain_count: number | null
-          domains: Json
+          domains: NonNullable<Json>
           expires_at: string | null
           id: string
           ip_prefix: string
         }
+        ComputedFields: never
         Insert: {
           cached_at?: string | null
           created_at?: string | null
           domain_count?: number | null
-          domains?: Json
+          domains?: NonNullable<Json>
           expires_at?: string | null
           id?: string
           ip_prefix: string
@@ -1866,7 +1900,7 @@ export type Database = {
           cached_at?: string | null
           created_at?: string | null
           domain_count?: number | null
-          domains?: Json
+          domains?: NonNullable<Json>
           expires_at?: string | null
           id?: string
           ip_prefix?: string
@@ -1881,6 +1915,7 @@ export type Database = {
           review_id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -1922,6 +1957,7 @@ export type Database = {
           review_id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string | null
@@ -1978,6 +2014,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_email: string
           author_name: string
@@ -2020,6 +2057,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           country_code?: string | null
           created_at?: string
@@ -2071,6 +2109,7 @@ export type Database = {
           title: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           affected_url?: string | null
           audit_id: string
@@ -2123,6 +2162,7 @@ export type Database = {
           url: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cpc?: number | null
           difficulty?: number | null
@@ -2176,6 +2216,7 @@ export type Database = {
           utm_medium: string | null
           utm_source: string | null
         }
+        ComputedFields: never
         Insert: {
           contacted?: boolean | null
           converted?: boolean | null
@@ -2225,6 +2266,7 @@ export type Database = {
           ip_hash: string
           last_request_at: string
         }
+        ComputedFields: never
         Insert: {
           bucket_date?: string
           count?: number
@@ -2255,6 +2297,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           audit_frequency?: string
           created_at?: string
@@ -2297,7 +2340,7 @@ export type Database = {
           error_message: string | null
           id: string
           is_mini: boolean
-          report_data: Json
+          report_data: NonNullable<Json>
           score_backlinks: number | null
           score_content: number | null
           score_serp: number | null
@@ -2308,6 +2351,7 @@ export type Database = {
           status: Database["public"]["Enums"]["seo_audit_status"]
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           cost_usd?: number | null
@@ -2317,7 +2361,7 @@ export type Database = {
           error_message?: string | null
           id?: string
           is_mini?: boolean
-          report_data?: Json
+          report_data?: NonNullable<Json>
           score_backlinks?: number | null
           score_content?: number | null
           score_serp?: number | null
@@ -2337,7 +2381,7 @@ export type Database = {
           error_message?: string | null
           id?: string
           is_mini?: boolean
-          report_data?: Json
+          report_data?: NonNullable<Json>
           score_backlinks?: number | null
           score_content?: number | null
           score_serp?: number | null
@@ -2373,6 +2417,7 @@ export type Database = {
           search_term: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           business_activity?: string | null
           company_name?: string | null
@@ -2424,6 +2469,7 @@ export type Database = {
           ssl_issuer: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           domain_id: string
@@ -2474,6 +2520,7 @@ export type Database = {
           programming_language: string | null
           server_software: string | null
         }
+        ComputedFields: never
         Insert: {
           analytics_tools?: string[] | null
           cdn_provider?: string | null
@@ -2526,6 +2573,7 @@ export type Database = {
           total_ms: number | null
           ttfb_ms: number | null
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           error?: string | null
@@ -2565,6 +2613,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -2600,6 +2649,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           cached_at?: string | null
@@ -2678,6 +2728,7 @@ export type Database = {
           verification_proof_url: string | null
           would_recommend: boolean | null
         }
+        ComputedFields: never
         Insert: {
           comment?: string | null
           company_id?: string | null
@@ -2758,6 +2809,7 @@ export type Database = {
           verified_at: string | null
           votes_count: number | null
         }
+        ComputedFields: never
         Insert: {
           category?: Database["public"]["Enums"]["complaint_category"] | null
           company_id?: string | null
@@ -2824,7 +2876,7 @@ export type Database = {
         }[]
       }
       get_public_domains: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           analyzed_at: string
           business_type: string
