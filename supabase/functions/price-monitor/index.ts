@@ -4,6 +4,8 @@
 // Diseñado para correr vía pg_cron semanal, mismo patrón que uptime-monitor.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { adminDenied, requireAdmin } from "../_shared/security.ts";
+import { safePublicFetch } from "../_shared/net.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -55,9 +57,8 @@ async function checkOne(p: Provider): Promise<CheckRow> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
-    const res = await fetch(p.precio_url, {
+    const res = await safePublicFetch(p.precio_url, {
       method: "GET",
-      redirect: "follow",
       signal: controller.signal,
       headers: {
         "User-Agent": "EligeTuHosting-PriceMonitor/1.0",
@@ -168,6 +169,10 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
+
+  // Solo el cron (secreto de servidor) o un admin con sesión pueden registrar revisiones.
+  const gate = await requireAdmin(req);
+  if (!gate.ok) return adminDenied(gate, corsHeaders);
 
   const supabase = createClient(SUPABASE_URL, SERVICE_KEY);
 

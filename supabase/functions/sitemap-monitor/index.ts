@@ -3,6 +3,8 @@
 // Diseñado para correr vía cron diario y reportar fallos en logs (consultable
 // desde el dashboard) y opcionalmente como alert via webhook.
 
+import { adminDenied, requireAdmin } from "../_shared/security.ts";
+
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -117,6 +119,10 @@ Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
+
+  // Solo el cron (secreto de servidor) o un admin con sesión pueden lanzar la revisión.
+  const gate = await requireAdmin(req);
+  if (!gate.ok) return adminDenied(gate, corsHeaders);
 
   const startedAt = new Date().toISOString();
   const results: CheckResult[] = [];

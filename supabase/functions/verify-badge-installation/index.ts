@@ -1,5 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { getAuthUserId, requireAdmin } from "../_shared/security.ts";
+import { safePublicFetch } from "../_shared/net.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -12,9 +14,19 @@ serve(async (req) => {
   }
 
   try {
+    // Solo un admin o la cuenta dueña de la empresa pueden pedir la verificación.
+    const adminCheck = await requireAdmin(req);
+    const callerId = adminCheck.ok ? null : await getAuthUserId(req);
+    if (!adminCheck.ok && !callerId) {
+      return new Response(
+        JSON.stringify({ error: 'No autorizado' }),
+        { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
     const { certificationId } = await req.json();
 
-    if (!certificationId) {
+    if (typeof certificationId !== 'string' || !/^[0-9a-f-]{36}$/i.test(certificationId)) {
       return new Response(
         JSON.stringify({ error: 'Certification ID is required' }),
         { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
@@ -32,7 +44,7 @@ serve(async (req) => {
       .select(`
         id,
         company_id,
-        hosting_companies (website, name)
+        hosting_companies (website, name, claimed_by)
       `)
       .eq('id', certificationId)
       .single();
@@ -45,7 +57,13 @@ serve(async (req) => {
       );
     }
 
-    const company = cert.hosting_companies as unknown as { website: string; name: string };
+    const company = cert.hosting_companies as unknown as { website: string; name: string; claimed_by: string | null };
+    if (!adminCheck.ok && company.claimed_by !== callerId) {
+      return new Response(
+        JSON.stringify({ error: 'No autorizado' }),
+        { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
     const companyWebsite = company.website;
     
     if (!companyWebsite) {
@@ -60,11 +78,11 @@ serve(async (req) => {
     // Fetch company website
     let websiteHtml = '';
     try {
-      const response = await fetch(companyWebsite, {
+      const response = await safePublicFetch(companyWebsite, {
         headers: {
           'User-Agent': 'EligeTuHosting-Badge-Verifier/1.0',
         },
-        redirect: 'follow',
+        timeoutMs: 10000,
       });
 
       if (!response.ok) {

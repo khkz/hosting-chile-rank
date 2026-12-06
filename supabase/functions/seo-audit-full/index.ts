@@ -2,6 +2,8 @@
 // Validates subscription quota before running.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { assertPublicHost, normalizeDomain, safePublicFetch } from "../_shared/net.ts";
+import { subscriptionIsLive } from "./subscription.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -42,7 +44,7 @@ async function dfsCall(path: string, payload: unknown): Promise<any | null> {
 
 async function fetchOnPage(domain: string) {
   try {
-    const res = await fetch(`https://${domain}`, { headers: { "User-Agent": "EligeTuHostingBot/1.0" }, redirect: "follow" });
+    const res = await safePublicFetch(`https://${domain}`, { headers: { "User-Agent": "EligeTuHostingBot/1.0" }, timeoutMs: 10000 });
     const html = await res.text();
     return {
       reachable: true,
@@ -141,8 +143,9 @@ Deno.serve(async (req) => {
     }
 
     const body = await req.json();
-    const domainInput = cleanDomain(body?.domain ?? "");
-    if (!domainInput || !domainInput.includes(".")) {
+    // El dominio lo escribe el usuario: solo se aceptan nombres públicos válidos.
+    const domainInput = normalizeDomain(cleanDomain(String(body?.domain ?? "")));
+    if (!domainInput || !(await assertPublicHost(domainInput).then(() => true, () => false))) {
       return new Response(JSON.stringify({ error: "Dominio inválido" }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
@@ -159,6 +162,17 @@ Deno.serve(async (req) => {
 
     if (!domainRow) {
       return new Response(JSON.stringify({ error: "Dominio no registrado en tu plan", needs_subscription: true }), { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    }
+
+    // El plan debe ser del usuario y estar vigente (activo o en prueba, sin vencer).
+    const { data: sub } = await admin
+      .from("seo_audit_subscriptions")
+      .select("status, current_period_end, trial_ends_at")
+      .eq("id", domainRow.subscription_id)
+      .eq("user_id", user.id)
+      .maybeSingle();
+    if (!subscriptionIsLive(sub)) {
+      return new Response(JSON.stringify({ error: "Tu plan no está vigente", needs_subscription: true }), { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
     const { data: audit } = await admin

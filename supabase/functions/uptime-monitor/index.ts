@@ -2,6 +2,8 @@
 // Sin secretos externos. Diseñado para correr vía pg_cron cada hora.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { adminDenied, requireAdmin } from "../_shared/security.ts";
+import { safePublicFetch } from "../_shared/net.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -30,16 +32,14 @@ async function pingOne(url: string): Promise<{
   const start = performance.now();
   try {
     // HEAD primero; algunos servers no lo soportan, fallback a GET.
-    let res = await fetch(url, {
+    let res = await safePublicFetch(url, {
       method: "HEAD",
-      redirect: "follow",
       signal: controller.signal,
       headers: { "User-Agent": "EligeTuHosting-UptimeMonitor/1.0" },
     });
     if (res.status === 405 || res.status === 501) {
-      res = await fetch(url, {
+      res = await safePublicFetch(url, {
         method: "GET",
-        redirect: "follow",
         signal: controller.signal,
         headers: { "User-Agent": "EligeTuHosting-UptimeMonitor/1.0" },
       });
@@ -73,12 +73,17 @@ Deno.serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
+  // Solo el cron (secreto de servidor) o un admin con sesión pueden registrar mediciones.
+  const gate = await requireAdmin(req);
+  if (!gate.ok) return adminDenied(gate, corsHeaders);
+
   const supabase = createClient(SUPABASE_URL, SERVICE_KEY);
 
   const { data: companies, error } = await supabase
     .from("hosting_companies")
     .select("id, slug, benchmark_target_url")
     .eq("benchmark_enabled", true)
+    .eq("is_verified", true)
     .not("benchmark_target_url", "is", null);
 
   if (error) {

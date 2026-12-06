@@ -1,4 +1,5 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
+import { clientIp, rateLimited } from '../_shared/security.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -68,6 +69,11 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
 
   try {
+    // Freno por IP: cada envío dispara un correo, así que se limita la ráfaga.
+    if (rateLimited(`complaint:${clientIp(req)}`, 5, 60 * 60_000)) {
+      return new Response(JSON.stringify({ error: 'Demasiados envíos. Intenta nuevamente más tarde.' }), { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    }
+
     const body = await req.json() as SubmitBody;
 
     // Validation
@@ -109,6 +115,19 @@ Deno.serve(async (req) => {
 
     if ((count ?? 0) >= 3) {
       return new Response(JSON.stringify({ error: 'Has enviado demasiados reclamos sobre esta empresa recientemente' }), { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    }
+
+    // Tope por destinatario y por IP en 24 h: impide usar el formulario para
+    // bombardear con correos de verificación una dirección ajena.
+    const recipient = body.reporter_email.toLowerCase().trim();
+    const [{ count: sentToRecipient }, { count: sentFromIp }] = await Promise.all([
+      supabase.from('public_complaints').select('id', { count: 'exact', head: true })
+        .eq('reporter_email', recipient).gte('created_at', since),
+      supabase.from('public_complaints').select('id', { count: 'exact', head: true })
+        .eq('ip_hash', ip_hash).gte('created_at', since),
+    ]);
+    if ((sentToRecipient ?? 0) >= 2 || (sentFromIp ?? 0) >= 5) {
+      return new Response(JSON.stringify({ error: 'Ya hay reclamos recientes pendientes de verificación para ese correo. Revisa tu bandeja o intenta mañana.' }), { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
     }
 
     // Insert complaint

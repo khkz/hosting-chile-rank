@@ -3,6 +3,8 @@
 // DataForSEO ranked_keywords to deliver an instant value preview.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { getAuthUserId } from "../_shared/security.ts";
+import { assertPublicHost, normalizeDomain, safePublicFetch } from "../_shared/net.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -64,9 +66,8 @@ async function fetchOnPage(domain: string) {
     const url = `https://${domain}`;
     const ctrl = new AbortController();
     const timeout = setTimeout(() => ctrl.abort(), 8000);
-    const res = await fetch(url, {
+    const res = await safePublicFetch(url, {
       signal: ctrl.signal,
-      redirect: "follow",
       headers: { "User-Agent": "EligeTuHostingBot/1.0 SEO-Audit" },
     });
     clearTimeout(timeout);
@@ -239,8 +240,9 @@ Deno.serve(async (req) => {
 
   try {
     const body = await req.json();
-    const domain = cleanDomain(body?.domain ?? "");
-    if (!domain || !domain.includes(".") || domain.length > 253) {
+    // Solo dominios públicos: nada de IPs, redes internas ni nombres reservados.
+    const domain = normalizeDomain(cleanDomain(String(body?.domain ?? "")));
+    if (!domain || !(await assertPublicHost(domain).then(() => true, () => false))) {
       return new Response(JSON.stringify({ error: "Dominio inválido" }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -258,10 +260,12 @@ Deno.serve(async (req) => {
       }), { status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
+    // Las keywords usan un servicio de pago: solo para usuarios con sesión iniciada.
+    const signedIn = (await getAuthUserId(req)) !== null;
     const [onpage, performance, keywords] = await Promise.all([
       fetchOnPage(domain),
       fetchPageSpeed(domain),
-      fetchDfsKeywords(domain),
+      signedIn ? fetchDfsKeywords(domain) : Promise.resolve(null),
     ]);
     const issues = buildIssues(onpage, performance);
     const scores = computeScores(onpage, performance, keywords);
@@ -284,6 +288,14 @@ Deno.serve(async (req) => {
       })
       .select("id")
       .single();
+
+    // Registro del interesado: lo escribe el servidor, no el navegador.
+    await supabase.from("seo_audit_leads").insert({
+      domain,
+      mini_audit_id: audit?.id ?? null,
+      mini_score: scores.total,
+      source: "landing",
+    });
 
     return new Response(JSON.stringify({
       success: true,

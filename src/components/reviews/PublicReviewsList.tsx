@@ -61,17 +61,13 @@ export function PublicReviewsList({ companyId, companyName }: PublicReviewsListP
   // Mark review as helpful
   const markHelpfulMutation = useMutation({
     mutationFn: async (reviewId: string) => {
-      const { data: { user } } = await supabase.auth.getUser();
-      
-      const { error } = await supabase
-        .from('review_helpful_votes')
-        .insert({
-          review_id: reviewId,
-          user_id: user?.id || null,
-          ip_address: null // IP will be handled server-side if needed
-        });
+      // El voto lo registra el servidor, que identifica al votante y evita repeticiones.
+      const { data, error } = await supabase.functions.invoke('cast-vote', {
+        body: { kind: 'review', id: reviewId },
+      });
 
       if (error) throw error;
+      if ((data as { status?: string } | null)?.status === 'duplicate') throw new Error('duplicate');
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['public-reviews', companyId] });

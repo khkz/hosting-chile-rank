@@ -47,11 +47,7 @@ export function useSeoMiniAudit() {
       }
       setResult(data as MiniAuditResult);
       setCheckedAt(new Date().toISOString());
-      // Registro del interesado (silencioso, igual que antes).
-      supabase
-        .from('seo_audit_leads')
-        .insert({ domain: data.domain, mini_audit_id: data.audit_id, mini_score: data.scores.total, source: 'landing' })
-        .then(() => null);
+      // El registro del interesado lo guarda el servidor al terminar el análisis.
     } catch (err) {
       setError(await functionErrorText(err));
     } finally {

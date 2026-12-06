@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 
 import { clientIp, rateLimited, rateLimitResponse } from "../_shared/security.ts";
+import { normalizeDomain } from "../_shared/net.ts";
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
@@ -185,7 +186,8 @@ serve(async (req) => {
 
   try {
     const body = await req.json();
-    const domain: string = body.domain;
+    // Solo nombres de dominio válidos: sin espacios ni saltos de línea hacia el servidor WHOIS.
+    const domain = normalizeDomain(body?.domain);
     const mode: string | undefined = body.mode; // 'osint' for structured output
 
     if (!domain) {
@@ -224,10 +226,8 @@ serve(async (req) => {
 
     if (mode === 'osint') {
       result = parseOsint(raw);
-      console.log('🔍 OSINT result:', JSON.stringify(result));
     } else {
       result = parseNicChileWhois(raw);
-      console.log('📋 Full WHOIS result:', JSON.stringify(result));
     }
 
     console.log(`⏱️ Completed in ${Date.now() - start}ms`);

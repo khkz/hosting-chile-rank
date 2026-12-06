@@ -2897,6 +2897,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      verify_cron_secret: { Args: { _candidate: string }; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "hosting_provider" | "user"

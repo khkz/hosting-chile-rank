@@ -15,12 +15,6 @@ import { Download, MessageSquare, ShieldCheck } from 'lucide-react';
 import ReclamoForm, { type CompanyOption, type ComplaintPayload } from '@/components/marco/reclamos/ReclamoForm';
 import ReclamoCard, { type PublicComplaint } from '@/components/marco/reclamos/ReclamoCard';
 
-/** Identificador aleatorio del voto (sin Math.random). La deduplicación real debe hacerla el servidor. */
-const voteToken = (): string =>
-  typeof crypto.randomUUID === 'function'
-    ? crypto.randomUUID()
-    : Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
-
 const Reclamos = () => {
   const activeCountry = getActiveCountryCode();
   // En Chile mostramos solo Chile (comportamiento actual, no cambia lo visible).
@@ -68,15 +62,15 @@ const Reclamos = () => {
   };
 
   const handleVote = async (complaintId: string) => {
-    const { error } = await supabase.from('complaint_votes').insert({
-      complaint_id: complaintId,
-      ip_hash: 'client-' + voteToken(),
+    // El voto lo registra el servidor, que identifica al votante: el navegador no elige su huella.
+    const { data, error } = await supabase.functions.invoke('cast-vote', {
+      body: { kind: 'complaint', id: complaintId },
     });
-    if (!error) {
+    const status = (data as { status?: string } | null)?.status;
+    if (!error && status === 'ok') {
       toast({ title: 'Voto registrado. Gracias por sumar tu experiencia.' });
       refetch();
-    } else if ((error as { code?: string }).code === '23505') {
-      // Solo la restricción única (complaint_id, ip_hash) significa que ya votaste.
+    } else if (!error && status === 'duplicate') {
       toast({ title: 'Ya habías marcado este reclamo.' });
     } else {
       toast({ title: 'No pudimos registrar tu voto', description: await functionErrorText(error), variant: 'destructive' });

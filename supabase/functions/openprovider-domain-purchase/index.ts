@@ -82,15 +82,35 @@ serve(async (req) => {
 
     const { domain, extension, period = 1, contact_data }: PurchaseRequest = await req.json();
 
-    if (!domain || !extension) {
+    const label = typeof domain === "string" ? domain.trim().toLowerCase() : "";
+    const ext = typeof extension === "string" ? extension.trim().toLowerCase().replace(/^\./, "") : "";
+    if (
+      !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label) ||
+      !/^[a-z]{2,24}(?:\.[a-z]{2,24})?$/.test(ext) ||
+      !Number.isInteger(period) || period < 1 || period > 10
+    ) {
       return new Response(
-        JSON.stringify({ error: "domain and extension are required" }),
+        JSON.stringify({ error: "domain, extension or period is not valid" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
-    const fullDomainName = `${domain}.${extension.replace(/^\./, "")}`;
-    const tld = `.${extension.replace(/^\./, "")}`;
+    const fullDomainName = `${label}.${ext}`;
+    const tld = `.${ext}`;
+
+    // Solo se compran dominios que ya están en la lista de oportunidades analizadas
+    // y que no se han comprado antes: no se aceptan nombres arbitrarios.
+    const { data: opportunity } = await supabase
+      .from("domain_opportunities")
+      .select("id, status")
+      .eq("domain_name", fullDomainName)
+      .maybeSingle();
+    if (!opportunity || opportunity.status === "purchased") {
+      return new Response(
+        JSON.stringify({ error: "El dominio no está en la lista de oportunidades disponibles" }),
+        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
 
     // Get OpenProvider credentials
     const opUsername = Deno.env.get("OPENPROVIDER_USERNAME");
@@ -196,8 +216,8 @@ serve(async (req) => {
       },
       body: JSON.stringify({
         domain: {
-          name: domain,
-          extension: extension.replace(/^\./, ""),
+          name: label,
+          extension: ext,
         },
         period: period,
         owner_handle: ownerContact,

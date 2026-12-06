@@ -1,6 +1,7 @@
 import "https://deno.land/x/xhr@0.1.0/mod.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { requireAdmin, adminDenied } from "../_shared/security.ts";
+import { assertPublicUrl, safePublicFetch } from "../_shared/net.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -103,7 +104,17 @@ serve(async (req) => {
       throw new Error('OPENAI_API_KEY not configured');
     }
 
-    const baseUrl = url.replace(/\/$/, '');
+    // Solo sitios públicos http(s): nada de IPs, puertos raros ni redes internas.
+    let target: URL;
+    try {
+      target = await assertPublicUrl(url);
+    } catch {
+      return new Response(JSON.stringify({ error: 'url no permitida' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+    const baseUrl = `${target.origin}${target.pathname}`.replace(/\/$/, '');
     const pagesToScrape = mode === 'full'
       ? [baseUrl, `${baseUrl}/nosotros`, `${baseUrl}/planes`, `${baseUrl}/contacto`]
       : [baseUrl];
@@ -134,7 +145,7 @@ serve(async (req) => {
       }
 
       try {
-        const directResponse = await safeFetch(pageUrl, {
+        const directResponse = await safePublicFetch(pageUrl, {
           headers: {
             'User-Agent': 'Mozilla/5.0 (compatible; MejorHostingBot/1.0)',
             'Accept': 'text/html',

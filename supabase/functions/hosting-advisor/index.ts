@@ -7,7 +7,7 @@
 // - Prohíbe inventar cifras, certificaciones o presencia local que no estén en los datos.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { clientIp, rateLimited, rateLimitResponse } from "../_shared/security.ts";
+import { clientIp, dailyIpLimitExceeded, rateLimited, rateLimitResponse } from "../_shared/security.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -20,6 +20,7 @@ const MODEL = "google/gemini-3-flash-preview";
 const MAX_MESSAGES = 10;
 const RL_WINDOW_MS = 60_000;
 const RL_MAX = 20; // 20 consultas por minuto por IP
+const DAILY_MAX = 60; // tope diario persistente por IP (consumo de IA de pago)
 
 type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
 
@@ -221,6 +222,9 @@ Deno.serve(async (req) => {
   const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
   const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
   const supabase = createClient(supabaseUrl, supabaseKey);
+  if (await dailyIpLimitExceeded(supabase, req, "advisor", DAILY_MAX)) {
+    return rateLimitResponse(corsHeaders);
+  }
   const providers = country ? await loadProviders(supabase, country) : [];
   const system = buildSystemPrompt(country, placeName, providers);
 

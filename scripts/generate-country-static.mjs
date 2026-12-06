@@ -51,7 +51,8 @@ async function fetchProviders(code) {
     headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` },
   });
   if (!res.ok) return [];
-  return await res.json();
+  // El slug forma parte de rutas de archivo: solo letras, números y guiones.
+  return (await res.json()).filter((p) => typeof p.slug === 'string' && /^[a-z0-9][a-z0-9-]{0,80}$/.test(p.slug));
 }
 
 const hasLocalDc = (cslug, s) => hasLocalDatacenter(cslug, s);
@@ -59,7 +60,10 @@ const hasLocalDc = (cslug, s) => hasLocalDatacenter(cslug, s);
 const rank = (list, cslug) => rankProvidersByDcTier(list, cslug);
 
 async function writeFile(relPath, html) {
-  const abs = path.join('public', relPath);
+  // Nunca se escribe fuera de public/, aunque la ruta traiga "..".
+  const root = path.resolve('public');
+  const abs = path.resolve(root, relPath);
+  if (!abs.startsWith(root + path.sep)) throw new Error(`Ruta fuera de public/: ${relPath}`);
   await fs.mkdir(path.dirname(abs), { recursive: true });
   await fs.writeFile(abs, html, 'utf8');
 }

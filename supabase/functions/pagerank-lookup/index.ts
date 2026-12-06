@@ -1,6 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-import { clientIp, rateLimited, rateLimitResponse } from "../_shared/security.ts";
+import { adminDenied, requireAdmin } from "../_shared/security.ts";
+import { normalizeDomain } from "../_shared/net.ts";
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -23,9 +24,9 @@ Deno.serve(async (req) => {
     return new Response('ok', { headers: corsHeaders });
   }
 
-  if (rateLimited(`pagerank:${clientIp(req)}`, 30, 60_000)) {
-    return rateLimitResponse(corsHeaders);
-  }
+  // Herramienta interna del panel: usa una clave de pago y escribe en la base.
+  const gate = await requireAdmin(req);
+  if (!gate.ok) return adminDenied(gate, corsHeaders);
 
   try {
     const url = new URL(req.url);
@@ -48,8 +49,13 @@ Deno.serve(async (req) => {
       );
     }
 
-    // Clean domain (remove protocol and path)
-    const cleanDomain = domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '').toLowerCase();
+    const cleanDomain = normalizeDomain(domain, { keepWww: true });
+    if (!cleanDomain) {
+      return new Response(
+        JSON.stringify({ error: 'Invalid domain' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
 
     console.log(`Fetching PageRank for: ${cleanDomain}`);
 
