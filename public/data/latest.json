@@ -1,6 +1,862 @@
 {
-  "updated": "2026-12-08T03:56:58.955Z",
+  "updated": "2026-12-08T15:09:48.306Z",
   "domains": [
+    {
+      "d": "antol.cl",
+      "date": "2026-12-08T12:06:59Z"
+    },
+    {
+      "d": "penalol.cl",
+      "date": "2026-12-08T12:02:17Z"
+    },
+    {
+      "d": "lenobob.cl",
+      "date": "2026-12-08T12:02:16Z"
+    },
+    {
+      "d": "velita.cl",
+      "date": "2026-12-08T12:01:47Z"
+    },
+    {
+      "d": "101holster.cl",
+      "date": "2026-12-08T12:00:47Z"
+    },
+    {
+      "d": "nexxoinnova.cl",
+      "date": "2026-12-08T11:59:22Z"
+    },
+    {
+      "d": "eleterno.cl",
+      "date": "2026-12-08T11:58:39Z"
+    },
+    {
+      "d": "dondelatrini.cl",
+      "date": "2026-12-08T11:57:20Z"
+    },
+    {
+      "d": "kyoa.cl",
+      "date": "2026-12-08T11:56:37Z"
+    },
+    {
+      "d": "reddip.cl",
+      "date": "2026-12-08T11:55:46Z"
+    },
+    {
+      "d": "earthregion.cl",
+      "date": "2026-12-08T11:55:29Z"
+    },
+    {
+      "d": "caceria.cl",
+      "date": "2026-12-08T11:54:15Z"
+    },
+    {
+      "d": "capilarmg.cl",
+      "date": "2026-12-08T11:54:12Z"
+    },
+    {
+      "d": "rentinvers.cl",
+      "date": "2026-12-08T11:54:01Z"
+    },
+    {
+      "d": "affspa.cl",
+      "date": "2026-12-08T11:51:34Z"
+    },
+    {
+      "d": "brule.cl",
+      "date": "2026-12-08T11:51:00Z"
+    },
+    {
+      "d": "calvac-chile.cl",
+      "date": "2026-12-08T11:50:21Z"
+    },
+    {
+      "d": "maestrosconstructores.cl",
+      "date": "2026-12-08T11:48:58Z"
+    },
+    {
+      "d": "philiarave.cl",
+      "date": "2026-12-08T11:48:05Z"
+    },
+    {
+      "d": "connectandtaste.cl",
+      "date": "2026-12-08T11:44:41Z"
+    },
+    {
+      "d": "exameneslibresia.cl",
+      "date": "2026-12-08T11:44:33Z"
+    },
+    {
+      "d": "todomasasfg.cl",
+      "date": "2026-12-08T11:41:59Z"
+    },
+    {
+      "d": "auranails.cl",
+      "date": "2026-12-08T11:40:25Z"
+    },
+    {
+      "d": "infinitypass.cl",
+      "date": "2026-12-08T11:38:31Z"
+    },
+    {
+      "d": "mosaicpe.cl",
+      "date": "2026-12-08T11:36:36Z"
+    },
+    {
+      "d": "newconnectionchile.cl",
+      "date": "2026-12-08T11:36:10Z"
+    },
+    {
+      "d": "taboobet.cl",
+      "date": "2026-12-08T11:35:09Z"
+    },
+    {
+      "d": "winari.cl",
+      "date": "2026-12-08T11:34:34Z"
+    },
+    {
+      "d": "avaltacostura.cl",
+      "date": "2026-12-08T11:34:05Z"
+    },
+    {
+      "d": "therospin.cl",
+      "date": "2026-12-08T11:33:44Z"
+    },
+    {
+      "d": "escalacom.cl",
+      "date": "2026-12-08T11:33:14Z"
+    },
+    {
+      "d": "wakuna.cl",
+      "date": "2026-12-08T11:32:55Z"
+    },
+    {
+      "d": "dsnor.cl",
+      "date": "2026-12-08T11:32:28Z"
+    },
+    {
+      "d": "highstack.cl",
+      "date": "2026-12-08T11:32:21Z"
+    },
+    {
+      "d": "granvalpo.cl",
+      "date": "2026-12-08T11:28:13Z"
+    },
+    {
+      "d": "taukn.cl",
+      "date": "2026-12-08T11:27:26Z"
+    },
+    {
+      "d": "jazlet.cl",
+      "date": "2026-12-08T11:27:04Z"
+    },
+    {
+      "d": "balam.cl",
+      "date": "2026-12-08T11:26:43Z"
+    },
+    {
+      "d": "hostalsewell.cl",
+      "date": "2026-12-08T11:23:13Z"
+    },
+    {
+      "d": "obrascasal.cl",
+      "date": "2026-12-08T11:23:10Z"
+    },
+    {
+      "d": "clubcosta.cl",
+      "date": "2026-12-08T11:22:29Z"
+    },
+    {
+      "d": "mplant.cl",
+      "date": "2026-12-08T11:22:12Z"
+    },
+    {
+      "d": "vuelvoamisleep.cl",
+      "date": "2026-12-08T11:21:27Z"
+    },
+    {
+      "d": "transportescas.cl",
+      "date": "2026-12-08T11:21:02Z"
+    },
+    {
+      "d": "altoactivos.cl",
+      "date": "2026-12-08T11:20:50Z"
+    },
+    {
+      "d": "atcalpha.cl",
+      "date": "2026-12-08T11:18:44Z"
+    },
+    {
+      "d": "kallfuchoyun.cl",
+      "date": "2026-12-08T11:16:09Z"
+    },
+    {
+      "d": "nop.cl",
+      "date": "2026-12-08T11:13:13Z"
+    },
+    {
+      "d": "romabit.cl",
+      "date": "2026-12-08T11:11:45Z"
+    },
+    {
+      "d": "s-kairos.cl",
+      "date": "2026-12-08T11:11:31Z"
+    },
+    {
+      "d": "thompsonspa.cl",
+      "date": "2026-12-08T11:09:55Z"
+    },
+    {
+      "d": "verapido.cl",
+      "date": "2026-12-08T11:09:12Z"
+    },
+    {
+      "d": "matlin.cl",
+      "date": "2026-12-08T11:04:15Z"
+    },
+    {
+      "d": "rcrempresas.cl",
+      "date": "2026-12-08T11:02:53Z"
+    },
+    {
+      "d": "pedidossalamanca.cl",
+      "date": "2026-12-08T11:02:16Z"
+    },
+    {
+      "d": "salamancareporta.cl",
+      "date": "2026-12-08T11:02:15Z"
+    },
+    {
+      "d": "vitrinaqui.cl",
+      "date": "2026-12-08T11:01:20Z"
+    },
+    {
+      "d": "seamoscomplices.cl",
+      "date": "2026-12-08T11:00:34Z"
+    },
+    {
+      "d": "ebvstore.cl",
+      "date": "2026-12-08T11:00:33Z"
+    },
+    {
+      "d": "maderasjmoreno.cl",
+      "date": "2026-12-08T10:50:59Z"
+    },
+    {
+      "d": "case-battl.cl",
+      "date": "2026-12-08T10:50:18Z"
+    },
+    {
+      "d": "gesh.cl",
+      "date": "2026-12-08T10:46:29Z"
+    },
+    {
+      "d": "docubi.cl",
+      "date": "2026-12-08T10:45:18Z"
+    },
+    {
+      "d": "roperocarlota.cl",
+      "date": "2026-12-08T10:44:26Z"
+    },
+    {
+      "d": "mibrote.cl",
+      "date": "2026-12-08T10:43:35Z"
+    },
+    {
+      "d": "tedivierte.cl",
+      "date": "2026-12-08T10:42:19Z"
+    },
+    {
+      "d": "cadeclo.cl",
+      "date": "2026-12-08T10:41:42Z"
+    },
+    {
+      "d": "fluxustech.cl",
+      "date": "2026-12-08T10:41:31Z"
+    },
+    {
+      "d": "autenticos.cl",
+      "date": "2026-12-08T10:41:29Z"
+    },
+    {
+      "d": "altocortepremium.cl",
+      "date": "2026-12-08T10:30:38Z"
+    },
+    {
+      "d": "upcreators.cl",
+      "date": "2026-12-08T10:28:52Z"
+    },
+    {
+      "d": "novumchile.cl",
+      "date": "2026-12-08T10:25:56Z"
+    },
+    {
+      "d": "funerariafuentealba.cl",
+      "date": "2026-12-08T10:23:25Z"
+    },
+    {
+      "d": "tucasaenlinea.cl",
+      "date": "2026-12-08T10:20:54Z"
+    },
+    {
+      "d": "lowurbano.cl",
+      "date": "2026-12-08T10:17:53Z"
+    },
+    {
+      "d": "casebatle.cl",
+      "date": "2026-12-08T10:14:07Z"
+    },
+    {
+      "d": "umbralstudio.cl",
+      "date": "2026-12-08T10:13:57Z"
+    },
+    {
+      "d": "djl.cl",
+      "date": "2026-12-08T10:11:39Z"
+    },
+    {
+      "d": "sunwaychile.cl",
+      "date": "2026-12-08T10:07:57Z"
+    },
+    {
+      "d": "hotelcorregidor.cl",
+      "date": "2026-12-08T10:06:06Z"
+    },
+    {
+      "d": "pymeamiga.cl",
+      "date": "2026-12-08T10:05:12Z"
+    },
+    {
+      "d": "ferrelican.cl",
+      "date": "2026-12-08T10:03:38Z"
+    },
+    {
+      "d": "layasrecomienda.cl",
+      "date": "2026-12-08T10:02:39Z"
+    },
+    {
+      "d": "battle-case.cl",
+      "date": "2026-12-08T09:59:55Z"
+    },
+    {
+      "d": "disk.cl",
+      "date": "2026-12-08T09:53:30Z"
+    },
+    {
+      "d": "casesbattle.cl",
+      "date": "2026-12-08T09:50:54Z"
+    },
+    {
+      "d": "cases-battle.cl",
+      "date": "2026-12-08T09:50:54Z"
+    },
+    {
+      "d": "casebattle.cl",
+      "date": "2026-12-08T09:50:52Z"
+    },
+    {
+      "d": "mioperacion.cl",
+      "date": "2026-12-08T09:45:03Z"
+    },
+    {
+      "d": "miguelgarate.cl",
+      "date": "2026-12-08T09:41:09Z"
+    },
+    {
+      "d": "sandramarhernandez.cl",
+      "date": "2026-12-08T09:37:19Z"
+    },
+    {
+      "d": "lumasur.cl",
+      "date": "2026-12-08T09:37:07Z"
+    },
+    {
+      "d": "constanzabravoarquitecta.cl",
+      "date": "2026-12-08T09:36:59Z"
+    },
+    {
+      "d": "gsoturismo.cl",
+      "date": "2026-12-08T09:36:54Z"
+    },
+    {
+      "d": "michaelcristi.cl",
+      "date": "2026-12-08T09:29:35Z"
+    },
+    {
+      "d": "brugingenieriacivil.cl",
+      "date": "2026-12-08T09:26:39Z"
+    },
+    {
+      "d": "room360.cl",
+      "date": "2026-12-08T09:26:37Z"
+    },
+    {
+      "d": "fv88.cl",
+      "date": "2026-12-08T09:26:19Z"
+    },
+    {
+      "d": "mejores-casino-online.cl",
+      "date": "2026-12-08T09:25:11Z"
+    },
+    {
+      "d": "mejores-casino-online-chile.cl",
+      "date": "2026-12-08T09:24:57Z"
+    },
+    {
+      "d": "plutools.cl",
+      "date": "2026-12-08T09:22:01Z"
+    },
+    {
+      "d": "ciclismorandonneur.cl",
+      "date": "2026-12-08T09:21:35Z"
+    },
+    {
+      "d": "apueste-rapido.cl",
+      "date": "2026-12-08T09:19:44Z"
+    },
+    {
+      "d": "milanesaspereira.cl",
+      "date": "2026-12-08T09:19:03Z"
+    },
+    {
+      "d": "curatech.cl",
+      "date": "2026-12-08T09:16:11Z"
+    },
+    {
+      "d": "turismoantuco.cl",
+      "date": "2026-12-08T09:11:13Z"
+    },
+    {
+      "d": "disfracesyconfites.cl",
+      "date": "2026-12-08T09:10:42Z"
+    },
+    {
+      "d": "skateforall.cl",
+      "date": "2026-12-08T09:06:33Z"
+    },
+    {
+      "d": "reskill.cl",
+      "date": "2026-12-08T09:00:09Z"
+    },
+    {
+      "d": "rutacamper.cl",
+      "date": "2026-12-08T08:52:15Z"
+    },
+    {
+      "d": "essensial.cl",
+      "date": "2026-12-08T08:49:13Z"
+    },
+    {
+      "d": "tolito.cl",
+      "date": "2026-12-08T08:48:34Z"
+    },
+    {
+      "d": "sohostudio.cl",
+      "date": "2026-12-08T08:44:00Z"
+    },
+    {
+      "d": "seresmascotas.cl",
+      "date": "2026-12-08T08:42:56Z"
+    },
+    {
+      "d": "digicamclub.cl",
+      "date": "2026-12-08T08:24:53Z"
+    },
+    {
+      "d": "espaciocria.cl",
+      "date": "2026-12-08T08:20:51Z"
+    },
+    {
+      "d": "rincondelreloj.cl",
+      "date": "2026-12-08T08:10:01Z"
+    },
+    {
+      "d": "calzadospielcanela.cl",
+      "date": "2026-12-08T08:04:16Z"
+    },
+    {
+      "d": "velixirprivee.cl",
+      "date": "2026-12-08T08:03:50Z"
+    },
+    {
+      "d": "velixirparfums.cl",
+      "date": "2026-12-08T08:03:49Z"
+    },
+    {
+      "d": "sanchezcasino.cl",
+      "date": "2026-12-08T07:46:31Z"
+    },
+    {
+      "d": "rupecod.cl",
+      "date": "2026-12-08T07:45:55Z"
+    },
+    {
+      "d": "drnatura.cl",
+      "date": "2026-12-08T07:33:56Z"
+    },
+    {
+      "d": "flighthope.cl",
+      "date": "2026-12-08T07:33:54Z"
+    },
+    {
+      "d": "rugidolila.cl",
+      "date": "2026-12-08T07:22:39Z"
+    },
+    {
+      "d": "agenciarhinoz.cl",
+      "date": "2026-12-08T07:18:34Z"
+    },
+    {
+      "d": "firmalisa.cl",
+      "date": "2026-12-08T06:57:24Z"
+    },
+    {
+      "d": "micava.cl",
+      "date": "2026-12-08T06:55:41Z"
+    },
+    {
+      "d": "tupermiso.cl",
+      "date": "2026-12-08T06:51:41Z"
+    },
+    {
+      "d": "materna.cl",
+      "date": "2026-12-08T06:49:28Z"
+    },
+    {
+      "d": "camionesusados.cl",
+      "date": "2026-12-08T06:49:11Z"
+    },
+    {
+      "d": "bijoux.cl",
+      "date": "2026-12-08T06:46:10Z"
+    },
+    {
+      "d": "dadalu.cl",
+      "date": "2026-12-08T06:46:09Z"
+    },
+    {
+      "d": "vallealtoemporio.cl",
+      "date": "2026-12-08T06:46:08Z"
+    },
+    {
+      "d": "daniarancibia.cl",
+      "date": "2026-12-08T06:43:33Z"
+    },
+    {
+      "d": "fomsac.cl",
+      "date": "2026-12-08T06:17:32Z"
+    },
+    {
+      "d": "crazytoyz.cl",
+      "date": "2026-12-08T05:50:46Z"
+    },
+    {
+      "d": "muebleria4estaciones.cl",
+      "date": "2026-12-08T05:49:52Z"
+    },
+    {
+      "d": "kiker.cl",
+      "date": "2026-12-08T05:46:09Z"
+    },
+    {
+      "d": "intercambiojuegos.cl",
+      "date": "2026-12-08T05:43:58Z"
+    },
+    {
+      "d": "gdstore.cl",
+      "date": "2026-12-08T05:42:15Z"
+    },
+    {
+      "d": "endabikes.cl",
+      "date": "2026-12-08T05:40:18Z"
+    },
+    {
+      "d": "emacschile.cl",
+      "date": "2026-12-08T05:39:03Z"
+    },
+    {
+      "d": "cursosdebarista.cl",
+      "date": "2026-12-08T05:27:20Z"
+    },
+    {
+      "d": "cmvida.cl",
+      "date": "2026-12-08T05:22:26Z"
+    },
+    {
+      "d": "clinicavetplus.cl",
+      "date": "2026-12-08T05:19:39Z"
+    },
+    {
+      "d": "casamuseo.cl",
+      "date": "2026-12-08T05:16:04Z"
+    },
+    {
+      "d": "sanconsulting.cl",
+      "date": "2026-12-08T04:52:34Z"
+    },
+    {
+      "d": "starfitgym.cl",
+      "date": "2026-12-08T04:52:34Z"
+    },
+    {
+      "d": "vulcoteca.cl",
+      "date": "2026-12-08T04:52:34Z"
+    },
+    {
+      "d": "loop-lab.cl",
+      "date": "2026-12-08T04:52:33Z"
+    },
+    {
+      "d": "ynext.cl",
+      "date": "2026-12-08T04:52:31Z"
+    },
+    {
+      "d": "iifz.cl",
+      "date": "2026-12-08T04:52:31Z"
+    },
+    {
+      "d": "anclamar.cl",
+      "date": "2026-12-08T04:52:30Z"
+    },
+    {
+      "d": "lacavafurtiva.cl",
+      "date": "2026-12-08T04:52:29Z"
+    },
+    {
+      "d": "blinkdigital.cl",
+      "date": "2026-12-08T04:52:29Z"
+    },
+    {
+      "d": "sinopsisdigital.cl",
+      "date": "2026-12-08T04:52:28Z"
+    },
+    {
+      "d": "columnize.cl",
+      "date": "2026-12-08T04:52:28Z"
+    },
+    {
+      "d": "corazondelatex.cl",
+      "date": "2026-12-08T04:52:27Z"
+    },
+    {
+      "d": "totalruedas.cl",
+      "date": "2026-12-08T04:34:28Z"
+    },
+    {
+      "d": "kuidarnos.cl",
+      "date": "2026-12-08T04:20:37Z"
+    },
+    {
+      "d": "enginemachine.cl",
+      "date": "2026-12-08T04:09:52Z"
+    },
+    {
+      "d": "guiarutasdelvino.cl",
+      "date": "2026-12-08T04:09:51Z"
+    },
+    {
+      "d": "nutrivida.cl",
+      "date": "2026-12-08T04:09:49Z"
+    },
+    {
+      "d": "cyberware.cl",
+      "date": "2026-12-08T04:08:21Z"
+    },
+    {
+      "d": "saitcy.cl",
+      "date": "2026-12-08T04:08:20Z"
+    },
+    {
+      "d": "astrogrow.cl",
+      "date": "2026-12-08T04:08:19Z"
+    },
+    {
+      "d": "fullapps.cl",
+      "date": "2026-12-08T04:08:18Z"
+    },
+    {
+      "d": "eduquilaco.cl",
+      "date": "2026-12-08T04:08:17Z"
+    },
+    {
+      "d": "megashock.cl",
+      "date": "2026-12-08T04:08:17Z"
+    },
+    {
+      "d": "famgoo.cl",
+      "date": "2026-12-08T04:08:16Z"
+    },
+    {
+      "d": "isoq.cl",
+      "date": "2026-12-08T04:08:15Z"
+    },
+    {
+      "d": "seguridmallas.cl",
+      "date": "2026-12-08T04:08:15Z"
+    },
+    {
+      "d": "empiregroup.cl",
+      "date": "2026-12-08T04:08:14Z"
+    },
+    {
+      "d": "zdreams.cl",
+      "date": "2026-12-08T04:08:14Z"
+    },
+    {
+      "d": "red-co.cl",
+      "date": "2026-12-08T04:08:14Z"
+    },
+    {
+      "d": "celplan.cl",
+      "date": "2026-12-08T04:08:13Z"
+    },
+    {
+      "d": "bellacosta.cl",
+      "date": "2026-12-08T04:08:13Z"
+    },
+    {
+      "d": "intipakari.cl",
+      "date": "2026-12-08T04:05:28Z"
+    },
+    {
+      "d": "nuevapulperia.cl",
+      "date": "2026-12-08T03:59:55Z"
+    },
+    {
+      "d": "inergycs.cl",
+      "date": "2026-12-08T03:51:01Z"
+    },
+    {
+      "d": "crumplerchile.cl",
+      "date": "2026-12-08T03:33:47Z"
+    },
+    {
+      "d": "essenzaflorale.cl",
+      "date": "2026-12-08T03:28:42Z"
+    },
+    {
+      "d": "kimrama.cl",
+      "date": "2026-12-08T02:58:53Z"
+    },
+    {
+      "d": "vivotome.cl",
+      "date": "2026-12-08T02:56:57Z"
+    },
+    {
+      "d": "kinesan.cl",
+      "date": "2026-12-08T02:52:05Z"
+    },
+    {
+      "d": "foodok.cl",
+      "date": "2026-12-08T02:47:24Z"
+    },
+    {
+      "d": "pelmenito.cl",
+      "date": "2026-12-08T02:36:35Z"
+    },
+    {
+      "d": "alpique.cl",
+      "date": "2026-12-08T02:34:32Z"
+    },
+    {
+      "d": "navarcal.cl",
+      "date": "2026-12-08T02:21:54Z"
+    },
+    {
+      "d": "lamc.cl",
+      "date": "2026-12-08T02:20:31Z"
+    },
+    {
+      "d": "draamandaabad.cl",
+      "date": "2026-12-08T02:14:28Z"
+    },
+    {
+      "d": "gexor.cl",
+      "date": "2026-12-08T02:12:49Z"
+    },
+    {
+      "d": "pulsica.cl",
+      "date": "2026-12-08T02:07:37Z"
+    },
+    {
+      "d": "huevofit.cl",
+      "date": "2026-12-08T02:00:41Z"
+    },
+    {
+      "d": "iqtaller.cl",
+      "date": "2026-12-08T01:55:24Z"
+    },
+    {
+      "d": "naylor.cl",
+      "date": "2026-12-08T01:53:49Z"
+    },
+    {
+      "d": "skysushi.cl",
+      "date": "2026-12-08T01:51:06Z"
+    },
+    {
+      "d": "makissushi.cl",
+      "date": "2026-12-08T01:51:04Z"
+    },
+    {
+      "d": "jirensushi.cl",
+      "date": "2026-12-08T01:51:03Z"
+    },
+    {
+      "d": "pexapp.cl",
+      "date": "2026-12-08T01:43:57Z"
+    },
+    {
+      "d": "kordycepz.cl",
+      "date": "2026-12-08T01:28:24Z"
+    },
+    {
+      "d": "eaelectroindustrial.cl",
+      "date": "2026-12-08T01:23:06Z"
+    },
+    {
+      "d": "gascontrol.cl",
+      "date": "2026-12-08T01:15:09Z"
+    },
+    {
+      "d": "sanalbertoinversiones.cl",
+      "date": "2026-12-08T01:13:28Z"
+    },
+    {
+      "d": "mesadeliberacion.cl",
+      "date": "2026-12-08T01:11:17Z"
+    },
+    {
+      "d": "diakonos.cl",
+      "date": "2026-12-08T01:07:34Z"
+    },
+    {
+      "d": "vialtara.cl",
+      "date": "2026-12-08T01:06:05Z"
+    },
+    {
+      "d": "brillaymoda.cl",
+      "date": "2026-12-08T01:02:44Z"
+    },
+    {
+      "d": "labdetalentos.cl",
+      "date": "2026-12-08T01:01:34Z"
+    },
+    {
+      "d": "nuvellachile.cl",
+      "date": "2026-12-08T01:00:34Z"
+    },
+    {
+      "d": "ferreteriaelperro.cl",
+      "date": "2026-12-08T00:59:06Z"
+    },
+    {
+      "d": "amorechile.cl",
+      "date": "2026-12-08T00:57:54Z"
+    },
+    {
+      "d": "dramaiterodriguez.cl",
+      "date": "2026-12-08T00:57:41Z"
+    },
     {
       "d": "enezeta.cl",
       "date": "2026-12-08T00:54:12Z"
@@ -2232,902 +3088,6 @@
     {
       "d": "servicioselectricosjvasquez.cl",
       "date": "2026-12-07T12:10:24Z"
-    },
-    {
-      "d": "vantrade.cl",
-      "date": "2026-12-07T12:07:21Z"
-    },
-    {
-      "d": "gandaras.cl",
-      "date": "2026-12-07T12:05:17Z"
-    },
-    {
-      "d": "mividaenchiloe.cl",
-      "date": "2026-12-07T12:04:51Z"
-    },
-    {
-      "d": "riedentalca.cl",
-      "date": "2026-12-07T12:04:20Z"
-    },
-    {
-      "d": "fundacionpensamiento.cl",
-      "date": "2026-12-07T12:02:46Z"
-    },
-    {
-      "d": "mansion27.cl",
-      "date": "2026-12-07T12:02:16Z"
-    },
-    {
-      "d": "constructoralosbosques.cl",
-      "date": "2026-12-07T12:02:02Z"
-    },
-    {
-      "d": "carpasforma.cl",
-      "date": "2026-12-07T12:01:59Z"
-    },
-    {
-      "d": "terracoffee.cl",
-      "date": "2026-12-07T12:01:26Z"
-    },
-    {
-      "d": "magallanica.cl",
-      "date": "2026-12-07T12:01:22Z"
-    },
-    {
-      "d": "persanox.cl",
-      "date": "2026-12-07T11:59:28Z"
-    },
-    {
-      "d": "lexorapp.cl",
-      "date": "2026-12-07T11:58:52Z"
-    },
-    {
-      "d": "cologandes.cl",
-      "date": "2026-12-07T11:58:01Z"
-    },
-    {
-      "d": "squishypop.cl",
-      "date": "2026-12-07T11:56:30Z"
-    },
-    {
-      "d": "serviciosztolken.cl",
-      "date": "2026-12-07T11:56:16Z"
-    },
-    {
-      "d": "cyrspa.cl",
-      "date": "2026-12-07T11:55:28Z"
-    },
-    {
-      "d": "alvorawm.cl",
-      "date": "2026-12-07T11:54:08Z"
-    },
-    {
-      "d": "profemarce.cl",
-      "date": "2026-12-07T11:51:34Z"
-    },
-    {
-      "d": "transportesvera.cl",
-      "date": "2026-12-07T11:50:31Z"
-    },
-    {
-      "d": "terracoffe.cl",
-      "date": "2026-12-07T11:50:16Z"
-    },
-    {
-      "d": "elyon-boutique.cl",
-      "date": "2026-12-07T11:50:10Z"
-    },
-    {
-      "d": "practicomuebles.cl",
-      "date": "2026-12-07T11:49:03Z"
-    },
-    {
-      "d": "pypcomercial.cl",
-      "date": "2026-12-07T11:48:00Z"
-    },
-    {
-      "d": "isherramientas.cl",
-      "date": "2026-12-07T11:47:34Z"
-    },
-    {
-      "d": "renuevatucelular.cl",
-      "date": "2026-12-07T11:46:54Z"
-    },
-    {
-      "d": "globia.cl",
-      "date": "2026-12-07T11:45:57Z"
-    },
-    {
-      "d": "aowe.cl",
-      "date": "2026-12-07T11:44:04Z"
-    },
-    {
-      "d": "badgreen.cl",
-      "date": "2026-12-07T11:43:28Z"
-    },
-    {
-      "d": "platanosfilms.cl",
-      "date": "2026-12-07T11:42:32Z"
-    },
-    {
-      "d": "importabox.cl",
-      "date": "2026-12-07T11:41:55Z"
-    },
-    {
-      "d": "resmap.cl",
-      "date": "2026-12-07T11:40:21Z"
-    },
-    {
-      "d": "corredorapepeaguilar.cl",
-      "date": "2026-12-07T11:38:27Z"
-    },
-    {
-      "d": "dayvo.cl",
-      "date": "2026-12-07T11:37:43Z"
-    },
-    {
-      "d": "vojtech.cl",
-      "date": "2026-12-07T11:37:41Z"
-    },
-    {
-      "d": "rutasuroutdoor.cl",
-      "date": "2026-12-07T11:36:48Z"
-    },
-    {
-      "d": "mollytweed.cl",
-      "date": "2026-12-07T11:33:36Z"
-    },
-    {
-      "d": "navotavo.cl",
-      "date": "2026-12-07T11:28:31Z"
-    },
-    {
-      "d": "andexchile.cl",
-      "date": "2026-12-07T11:26:40Z"
-    },
-    {
-      "d": "fotoplato.cl",
-      "date": "2026-12-07T11:23:14Z"
-    },
-    {
-      "d": "astch-chile.cl",
-      "date": "2026-12-07T11:21:47Z"
-    },
-    {
-      "d": "dibytes.cl",
-      "date": "2026-12-07T11:21:34Z"
-    },
-    {
-      "d": "royalpet.cl",
-      "date": "2026-12-07T11:20:53Z"
-    },
-    {
-      "d": "mailer.cl",
-      "date": "2026-12-07T11:20:01Z"
-    },
-    {
-      "d": "retrovisoresbido.cl",
-      "date": "2026-12-07T11:17:38Z"
-    },
-    {
-      "d": "joselacamara.cl",
-      "date": "2026-12-07T11:17:29Z"
-    },
-    {
-      "d": "espaciopsicosocial.cl",
-      "date": "2026-12-07T11:16:01Z"
-    },
-    {
-      "d": "bisondonuts.cl",
-      "date": "2026-12-07T11:15:53Z"
-    },
-    {
-      "d": "rdfdental.cl",
-      "date": "2026-12-07T11:12:26Z"
-    },
-    {
-      "d": "kairosz.cl",
-      "date": "2026-12-07T11:11:56Z"
-    },
-    {
-      "d": "mussmann-group.cl",
-      "date": "2026-12-07T11:11:37Z"
-    },
-    {
-      "d": "courtbridge.cl",
-      "date": "2026-12-07T11:10:50Z"
-    },
-    {
-      "d": "ksublim.cl",
-      "date": "2026-12-07T11:09:48Z"
-    },
-    {
-      "d": "sinteres.cl",
-      "date": "2026-12-07T11:08:58Z"
-    },
-    {
-      "d": "quebraaji.cl",
-      "date": "2026-12-07T11:07:07Z"
-    },
-    {
-      "d": "kinbur.cl",
-      "date": "2026-12-07T11:07:06Z"
-    },
-    {
-      "d": "auraagencia.cl",
-      "date": "2026-12-07T11:06:41Z"
-    },
-    {
-      "d": "leyesclaras.cl",
-      "date": "2026-12-07T11:03:56Z"
-    },
-    {
-      "d": "sublipro.cl",
-      "date": "2026-12-07T11:00:18Z"
-    },
-    {
-      "d": "londs.cl",
-      "date": "2026-12-07T10:59:04Z"
-    },
-    {
-      "d": "breinbauer.cl",
-      "date": "2026-12-07T10:58:33Z"
-    },
-    {
-      "d": "snau.cl",
-      "date": "2026-12-07T10:58:14Z"
-    },
-    {
-      "d": "prevaxon.cl",
-      "date": "2026-12-07T10:57:11Z"
-    },
-    {
-      "d": "ivmglobal.cl",
-      "date": "2026-12-07T10:56:47Z"
-    },
-    {
-      "d": "klevercash.cl",
-      "date": "2026-12-07T10:56:35Z"
-    },
-    {
-      "d": "belltech.cl",
-      "date": "2026-12-07T10:56:32Z"
-    },
-    {
-      "d": "calibripartners.cl",
-      "date": "2026-12-07T10:55:15Z"
-    },
-    {
-      "d": "motordeventas.cl",
-      "date": "2026-12-07T10:55:08Z"
-    },
-    {
-      "d": "okeichile.cl",
-      "date": "2026-12-07T10:53:04Z"
-    },
-    {
-      "d": "karenzamponi.cl",
-      "date": "2026-12-07T10:52:19Z"
-    },
-    {
-      "d": "ferozventas.cl",
-      "date": "2026-12-07T10:47:02Z"
-    },
-    {
-      "d": "profitnow.cl",
-      "date": "2026-12-07T10:41:43Z"
-    },
-    {
-      "d": "pirquenaturalaccesorios.cl",
-      "date": "2026-12-07T10:40:51Z"
-    },
-    {
-      "d": "firmato.cl",
-      "date": "2026-12-07T10:40:17Z"
-    },
-    {
-      "d": "dondefirmo.cl",
-      "date": "2026-12-07T10:38:24Z"
-    },
-    {
-      "d": "usavobo.cl",
-      "date": "2026-12-07T10:38:09Z"
-    },
-    {
-      "d": "famaut.cl",
-      "date": "2026-12-07T10:37:21Z"
-    },
-    {
-      "d": "lialingeriee.cl",
-      "date": "2026-12-07T10:36:45Z"
-    },
-    {
-      "d": "opilion-ai.cl",
-      "date": "2026-12-07T10:36:42Z"
-    },
-    {
-      "d": "somosenergiaalupar.cl",
-      "date": "2026-12-07T10:35:51Z"
-    },
-    {
-      "d": "filmlook.cl",
-      "date": "2026-12-07T10:32:41Z"
-    },
-    {
-      "d": "socams.cl",
-      "date": "2026-12-07T10:30:36Z"
-    },
-    {
-      "d": "petklean.cl",
-      "date": "2026-12-07T10:28:07Z"
-    },
-    {
-      "d": "recreamundos.cl",
-      "date": "2026-12-07T10:27:36Z"
-    },
-    {
-      "d": "crvboutique.cl",
-      "date": "2026-12-07T10:27:35Z"
-    },
-    {
-      "d": "piscinasylagunas.cl",
-      "date": "2026-12-07T10:25:44Z"
-    },
-    {
-      "d": "medpraitic.cl",
-      "date": "2026-12-07T10:25:33Z"
-    },
-    {
-      "d": "algoya.cl",
-      "date": "2026-12-07T10:23:32Z"
-    },
-    {
-      "d": "gpatagonia.cl",
-      "date": "2026-12-07T10:23:01Z"
-    },
-    {
-      "d": "transportesmaucar.cl",
-      "date": "2026-12-07T10:21:55Z"
-    },
-    {
-      "d": "agcswinburn.cl",
-      "date": "2026-12-07T10:20:56Z"
-    },
-    {
-      "d": "guden.cl",
-      "date": "2026-12-07T10:20:15Z"
-    },
-    {
-      "d": "trebolroses.cl",
-      "date": "2026-12-07T10:18:24Z"
-    },
-    {
-      "d": "linegroup.cl",
-      "date": "2026-12-07T10:16:36Z"
-    },
-    {
-      "d": "nutrial-apps.cl",
-      "date": "2026-12-07T10:16:23Z"
-    },
-    {
-      "d": "sisconsultores.cl",
-      "date": "2026-12-07T10:14:57Z"
-    },
-    {
-      "d": "miha.cl",
-      "date": "2026-12-07T10:14:45Z"
-    },
-    {
-      "d": "neoguard.cl",
-      "date": "2026-12-07T10:11:40Z"
-    },
-    {
-      "d": "jacminemovil.cl",
-      "date": "2026-12-07T10:10:59Z"
-    },
-    {
-      "d": "apexing.cl",
-      "date": "2026-12-07T10:10:13Z"
-    },
-    {
-      "d": "genops.cl",
-      "date": "2026-12-07T10:09:28Z"
-    },
-    {
-      "d": "peludospop.cl",
-      "date": "2026-12-07T10:08:51Z"
-    },
-    {
-      "d": "panaderiaciga.cl",
-      "date": "2026-12-07T10:05:58Z"
-    },
-    {
-      "d": "mokikids.cl",
-      "date": "2026-12-07T10:05:23Z"
-    },
-    {
-      "d": "gastonburgos.cl",
-      "date": "2026-12-07T10:01:19Z"
-    },
-    {
-      "d": "siumads.cl",
-      "date": "2026-12-07T09:57:13Z"
-    },
-    {
-      "d": "chapita.cl",
-      "date": "2026-12-07T09:56:13Z"
-    },
-    {
-      "d": "wakeful.cl",
-      "date": "2026-12-07T09:55:07Z"
-    },
-    {
-      "d": "verificatuevidencia.cl",
-      "date": "2026-12-07T09:54:49Z"
-    },
-    {
-      "d": "ararrayan.cl",
-      "date": "2026-12-07T09:54:34Z"
-    },
-    {
-      "d": "cloudconecta.cl",
-      "date": "2026-12-07T09:53:01Z"
-    },
-    {
-      "d": "sds-soluciones.cl",
-      "date": "2026-12-07T09:52:49Z"
-    },
-    {
-      "d": "polarisdesign.cl",
-      "date": "2026-12-07T09:51:24Z"
-    },
-    {
-      "d": "carolinamahuzier.cl",
-      "date": "2026-12-07T09:43:21Z"
-    },
-    {
-      "d": "serranaverges.cl",
-      "date": "2026-12-07T09:43:15Z"
-    },
-    {
-      "d": "ultimapista.cl",
-      "date": "2026-12-07T09:41:40Z"
-    },
-    {
-      "d": "delgroup.cl",
-      "date": "2026-12-07T09:35:40Z"
-    },
-    {
-      "d": "kodaconsulting.cl",
-      "date": "2026-12-07T09:33:16Z"
-    },
-    {
-      "d": "delcuidado.cl",
-      "date": "2026-12-07T09:33:05Z"
-    },
-    {
-      "d": "latorcaza.cl",
-      "date": "2026-12-07T09:32:31Z"
-    },
-    {
-      "d": "telechek.cl",
-      "date": "2026-12-07T09:26:30Z"
-    },
-    {
-      "d": "casasunset.cl",
-      "date": "2026-12-07T09:25:14Z"
-    },
-    {
-      "d": "galoper.cl",
-      "date": "2026-12-07T09:23:39Z"
-    },
-    {
-      "d": "verges.cl",
-      "date": "2026-12-07T09:20:11Z"
-    },
-    {
-      "d": "gallaravspa.cl",
-      "date": "2026-12-07T09:19:16Z"
-    },
-    {
-      "d": "coquimboinformado.cl",
-      "date": "2026-12-07T09:17:27Z"
-    },
-    {
-      "d": "rentaclave.cl",
-      "date": "2026-12-07T09:16:30Z"
-    },
-    {
-      "d": "gozatu.cl",
-      "date": "2026-12-07T09:13:55Z"
-    },
-    {
-      "d": "universidaddemonichigan.cl",
-      "date": "2026-12-07T09:12:06Z"
-    },
-    {
-      "d": "pymestado.cl",
-      "date": "2026-12-07T09:11:23Z"
-    },
-    {
-      "d": "peluqueriaschile.cl",
-      "date": "2026-12-07T09:09:27Z"
-    },
-    {
-      "d": "edunexia.cl",
-      "date": "2026-12-07T09:09:25Z"
-    },
-    {
-      "d": "dulcesrufiko.cl",
-      "date": "2026-12-07T09:09:21Z"
-    },
-    {
-      "d": "douglasspa.cl",
-      "date": "2026-12-07T09:08:59Z"
-    },
-    {
-      "d": "plenitud40.cl",
-      "date": "2026-12-07T09:08:52Z"
-    },
-    {
-      "d": "abremercado.cl",
-      "date": "2026-12-07T09:08:10Z"
-    },
-    {
-      "d": "opticacomunalparral.cl",
-      "date": "2026-12-07T09:05:35Z"
-    },
-    {
-      "d": "opticacomunallosangeles.cl",
-      "date": "2026-12-07T09:05:34Z"
-    },
-    {
-      "d": "opticacomunallinares.cl",
-      "date": "2026-12-07T09:05:33Z"
-    },
-    {
-      "d": "comunalquilpue.cl",
-      "date": "2026-12-07T09:05:32Z"
-    },
-    {
-      "d": "opticacomunalchillan.cl",
-      "date": "2026-12-07T09:05:31Z"
-    },
-    {
-      "d": "optica-concon.cl",
-      "date": "2026-12-07T09:05:30Z"
-    },
-    {
-      "d": "comunalquintero.cl",
-      "date": "2026-12-07T09:05:29Z"
-    },
-    {
-      "d": "otecevolucion.cl",
-      "date": "2026-12-07T09:00:18Z"
-    },
-    {
-      "d": "todoslosdias.cl",
-      "date": "2026-12-07T08:56:37Z"
-    },
-    {
-      "d": "hidrozenenergias.cl",
-      "date": "2026-12-07T08:54:53Z"
-    },
-    {
-      "d": "nexys.cl",
-      "date": "2026-12-07T08:52:38Z"
-    },
-    {
-      "d": "cabanasmonifeli.cl",
-      "date": "2026-12-07T08:50:17Z"
-    },
-    {
-      "d": "alamanostore.cl",
-      "date": "2026-12-07T08:41:58Z"
-    },
-    {
-      "d": "estefanybfpublicidad.cl",
-      "date": "2026-12-07T08:32:38Z"
-    },
-    {
-      "d": "iprevencion.cl",
-      "date": "2026-12-07T08:31:28Z"
-    },
-    {
-      "d": "acuavida.cl",
-      "date": "2026-12-07T08:31:19Z"
-    },
-    {
-      "d": "tiendastoicos.cl",
-      "date": "2026-12-07T08:30:30Z"
-    },
-    {
-      "d": "seller360.cl",
-      "date": "2026-12-07T08:30:07Z"
-    },
-    {
-      "d": "platolisto.cl",
-      "date": "2026-12-07T08:25:25Z"
-    },
-    {
-      "d": "identidadelelectronica.cl",
-      "date": "2026-12-07T08:22:17Z"
-    },
-    {
-      "d": "aesconsultores.cl",
-      "date": "2026-12-07T08:21:50Z"
-    },
-    {
-      "d": "lieber.cl",
-      "date": "2026-12-07T08:18:05Z"
-    },
-    {
-      "d": "regenerativeagricultureandcarbonfarming.cl",
-      "date": "2026-12-07T08:04:14Z"
-    },
-    {
-      "d": "aingenieria.cl",
-      "date": "2026-12-07T07:55:00Z"
-    },
-    {
-      "d": "diariosanantonio.cl",
-      "date": "2026-12-07T07:34:47Z"
-    },
-    {
-      "d": "alturamarket.cl",
-      "date": "2026-12-07T07:05:30Z"
-    },
-    {
-      "d": "founder.cl",
-      "date": "2026-12-07T06:53:19Z"
-    },
-    {
-      "d": "doctoradoddc.cl",
-      "date": "2026-12-07T06:52:24Z"
-    },
-    {
-      "d": "clubsandsnowchile.cl",
-      "date": "2026-12-07T06:52:11Z"
-    },
-    {
-      "d": "caravanas2025.cl",
-      "date": "2026-12-07T06:51:56Z"
-    },
-    {
-      "d": "sinmas.cl",
-      "date": "2026-12-07T06:50:22Z"
-    },
-    {
-      "d": "dmsandwich.cl",
-      "date": "2026-12-07T06:49:27Z"
-    },
-    {
-      "d": "diagnosticoautomotriz.cl",
-      "date": "2026-12-07T06:49:19Z"
-    },
-    {
-      "d": "procarautomotriz.cl",
-      "date": "2026-12-07T06:49:16Z"
-    },
-    {
-      "d": "rubenzambranocirujano.cl",
-      "date": "2026-12-07T06:49:04Z"
-    },
-    {
-      "d": "bota.cl",
-      "date": "2026-12-07T06:48:53Z"
-    },
-    {
-      "d": "vidrieriaparischewsky.cl",
-      "date": "2026-12-07T06:48:52Z"
-    },
-    {
-      "d": "omega3.cl",
-      "date": "2026-12-07T06:47:51Z"
-    },
-    {
-      "d": "fundch.cl",
-      "date": "2026-12-07T06:47:11Z"
-    },
-    {
-      "d": "presagio.cl",
-      "date": "2026-12-07T06:46:56Z"
-    },
-    {
-      "d": "daleticket.cl",
-      "date": "2026-12-07T06:46:54Z"
-    },
-    {
-      "d": "sebastianrunner.cl",
-      "date": "2026-12-07T06:46:54Z"
-    },
-    {
-      "d": "re-volt.cl",
-      "date": "2026-12-07T06:43:15Z"
-    },
-    {
-      "d": "openboxlatino.cl",
-      "date": "2026-12-07T06:24:13Z"
-    },
-    {
-      "d": "decoramas.cl",
-      "date": "2026-12-07T06:22:41Z"
-    },
-    {
-      "d": "azularia.cl",
-      "date": "2026-12-07T06:19:34Z"
-    },
-    {
-      "d": "wawaspet.cl",
-      "date": "2026-12-07T06:07:18Z"
-    },
-    {
-      "d": "pandia.cl",
-      "date": "2026-12-07T05:54:18Z"
-    },
-    {
-      "d": "aromase.cl",
-      "date": "2026-12-07T05:20:35Z"
-    },
-    {
-      "d": "fugazescalada.cl",
-      "date": "2026-12-07T04:51:07Z"
-    },
-    {
-      "d": "puyainspecciones.cl",
-      "date": "2026-12-07T04:49:05Z"
-    },
-    {
-      "d": "vonzia.cl",
-      "date": "2026-12-07T04:06:07Z"
-    },
-    {
-      "d": "lrstore.cl",
-      "date": "2026-12-07T04:04:25Z"
-    },
-    {
-      "d": "istaista.cl",
-      "date": "2026-12-07T04:01:17Z"
-    },
-    {
-      "d": "morjoyas.cl",
-      "date": "2026-12-07T03:45:22Z"
-    },
-    {
-      "d": "lachonchinatejedora.cl",
-      "date": "2026-12-07T03:26:20Z"
-    },
-    {
-      "d": "drjosetapia.cl",
-      "date": "2026-12-07T03:15:04Z"
-    },
-    {
-      "d": "linneo-erp.cl",
-      "date": "2026-12-07T03:04:41Z"
-    },
-    {
-      "d": "transportesbrionesylogistica.cl",
-      "date": "2026-12-07T02:54:24Z"
-    },
-    {
-      "d": "prolisskrtnchile.cl",
-      "date": "2026-12-07T02:31:09Z"
-    },
-    {
-      "d": "probarberfelix.cl",
-      "date": "2026-12-07T02:28:45Z"
-    },
-    {
-      "d": "playnova.cl",
-      "date": "2026-12-07T02:26:17Z"
-    },
-    {
-      "d": "ividlav.cl",
-      "date": "2026-12-07T02:12:43Z"
-    },
-    {
-      "d": "feriatcg.cl",
-      "date": "2026-12-07T02:11:29Z"
-    },
-    {
-      "d": "agrolim.cl",
-      "date": "2026-12-07T02:07:26Z"
-    },
-    {
-      "d": "repuestos-escasos.cl",
-      "date": "2026-12-07T02:05:33Z"
-    },
-    {
-      "d": "ghoststore.cl",
-      "date": "2026-12-07T01:57:05Z"
-    },
-    {
-      "d": "musicahumana.cl",
-      "date": "2026-12-07T01:55:30Z"
-    },
-    {
-      "d": "goodstuff.cl",
-      "date": "2026-12-07T01:55:16Z"
-    },
-    {
-      "d": "drillcave.cl",
-      "date": "2026-12-07T01:51:51Z"
-    },
-    {
-      "d": "tcgvending.cl",
-      "date": "2026-12-07T01:50:18Z"
-    },
-    {
-      "d": "lisfera.cl",
-      "date": "2026-12-07T01:50:06Z"
-    },
-    {
-      "d": "affari.cl",
-      "date": "2026-12-07T01:50:01Z"
-    },
-    {
-      "d": "a2tech.cl",
-      "date": "2026-12-07T01:48:49Z"
-    },
-    {
-      "d": "santamariahuife.cl",
-      "date": "2026-12-07T01:47:22Z"
-    },
-    {
-      "d": "rokashop.cl",
-      "date": "2026-12-07T01:40:47Z"
-    },
-    {
-      "d": "excelenciaeventospro.cl",
-      "date": "2026-12-07T01:33:59Z"
-    },
-    {
-      "d": "holasimplia.cl",
-      "date": "2026-12-07T01:27:57Z"
-    },
-    {
-      "d": "librodejasmine.cl",
-      "date": "2026-12-07T01:23:50Z"
-    },
-    {
-      "d": "enerdrivespa.cl",
-      "date": "2026-12-07T01:20:08Z"
-    },
-    {
-      "d": "nimbostrato.cl",
-      "date": "2026-12-07T01:16:20Z"
-    },
-    {
-      "d": "atmiris.cl",
-      "date": "2026-12-07T01:12:52Z"
-    },
-    {
-      "d": "atmirisos.cl",
-      "date": "2026-12-07T01:12:50Z"
-    },
-    {
-      "d": "royk.cl",
-      "date": "2026-12-07T01:12:35Z"
-    },
-    {
-      "d": "rincona.cl",
-      "date": "2026-12-07T01:10:56Z"
-    },
-    {
-      "d": "zahrninos.cl",
-      "date": "2026-12-07T01:10:52Z"
-    },
-    {
-      "d": "brujart.cl",
-      "date": "2026-12-07T01:02:21Z"
-    },
-    {
-      "d": "boostpay.cl",
-      "date": "2026-12-07T01:00:13Z"
-    },
-    {
-      "d": "universogamer.cl",
-      "date": "2026-12-07T00:59:00Z"
     }
   ]
 }
