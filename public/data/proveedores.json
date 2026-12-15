@@ -149,6 +149,20 @@
       "fecha_actualizacion": "2026-08-27"
     },
     {
+      "nombre": "Hosting.cl",
+      "slug": "hostingcl",
+      "nota": 7.7,
+      "precio_desde_clp": null,
+      "datacenter": "Declara datacenter propio en Santiago (Flor de Azucena 73, Las Condes), con UPS, generadores diésel, climatización redundante y dos enlaces de fibra de 10 Gbps por rutas distintas.",
+      "fundado": 1999,
+      "grupo_corporativo": "Grupo Hosting (el propio sitio del grupo lista Hosting.cl, PlanetaHosting.cl, NinjaHosting.cl, HostingCenter.cl, iHost.cl y FreeHost.cl, y declara que todas sus marcas corren sobre un datacenter propio en Las Condes)",
+      "verificado": true,
+      "curado": true,
+      "url_ficha": "https://eligetuhosting.cl/catalogo/hostingcl",
+      "url_sitio": "https://www.hosting.cl/",
+      "fecha_actualizacion": "2026-09-30"
+    },
+    {
       "nombre": "FastHosting.cl",
       "slug": "fasthosting",
       "nota": 7.6,
@@ -1420,20 +1434,6 @@
       "curado": false,
       "url_ficha": "https://eligetuhosting.cl/catalogo/dehosting",
       "url_sitio": "https://www.dehosting.cl",
-      "fecha_actualizacion": null
-    },
-    {
-      "nombre": "DominioHosting",
-      "slug": "dominiohosting",
-      "nota": null,
-      "precio_desde_clp": null,
-      "datacenter": "Datacenter propio en V Región (housing/colocation)",
-      "fundado": 2011,
-      "grupo_corporativo": null,
-      "verificado": true,
-      "curado": false,
-      "url_ficha": "https://eligetuhosting.cl/catalogo/dominiohosting",
-      "url_sitio": "https://dominiohosting.cl",
       "fecha_actualizacion": null
     },
     {

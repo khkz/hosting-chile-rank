@@ -11,7 +11,7 @@
       "code": "CL",
       "name": "Chile",
       "slug": "",
-      "total": 112,
+      "total": 113,
       "json": "/data/proveedores.json"
     },
     {
@@ -1688,6 +1688,22 @@
       "datacenter_local": true
     },
     {
+      "nombre": "Hosting.cl",
+      "slug": "hostingcl",
+      "nota": 7.7,
+      "precio_desde_clp": null,
+      "datacenter": "Datacenter propio en Santiago, Chile",
+      "fundado": 1999,
+      "grupo_corporativo": "Grupo Hosting",
+      "verificado": true,
+      "curado": true,
+      "url_ficha": "https://eligetuhosting.cl/catalogo/hostingcl",
+      "url_sitio": "https://www.hosting.cl/",
+      "fecha_actualizacion": "2026-08-27T15:12:23.270039+00:00",
+      "pais": "CL",
+      "datacenter_local": true
+    },
+    {
       "nombre": "FastHosting.cl",
       "slug": "fasthosting",
       "nota": 7.6,
@@ -3123,22 +3139,6 @@
       "curado": false,
       "url_ficha": "https://eligetuhosting.cl/catalogo/dehosting",
       "url_sitio": "https://www.dehosting.cl",
-      "fecha_actualizacion": "2026-06-20T22:09:27.173963+00:00",
-      "pais": "CL",
-      "datacenter_local": false
-    },
-    {
-      "nombre": "DominioHosting",
-      "slug": "dominiohosting",
-      "nota": null,
-      "precio_desde_clp": null,
-      "datacenter": "Datacenter propio en V Región (housing/colocation)",
-      "fundado": 2011,
-      "grupo_corporativo": null,
-      "verificado": true,
-      "curado": false,
-      "url_ficha": "https://eligetuhosting.cl/catalogo/dominiohosting",
-      "url_sitio": "https://dominiohosting.cl",
       "fecha_actualizacion": "2026-06-20T22:09:27.173963+00:00",
       "pais": "CL",
       "datacenter_local": false

@@ -1,6 +1,6 @@
 // Espejo de src/config/suspendedProviders.json (las edge functions no pueden
 // importar desde src/). suspendedProviders_test.ts falla si se desincroniza.
-export const SUSPENDED_PROVIDER_SLUGS: readonly string[] = ["hostingcl", "hosting-cl"];
+export const SUSPENDED_PROVIDER_SLUGS: readonly string[] = ["dominiohosting"];
 
 const set = new Set(SUSPENDED_PROVIDER_SLUGS);
 

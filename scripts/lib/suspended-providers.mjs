@@ -13,7 +13,7 @@ export const SUSPENDED_DOMAINS = new Set((data.domains || []).map((d) => String(
 
 export const isSuspended = (slug) => SUSPENDED_SLUGS.has(String(slug || '').toLowerCase());
 
-/** ¿El dominio (p. ej. «hosting.cl») es de un proveedor suspendido? */
+/** ¿El dominio (p. ej. «ejemplo.cl») es de un proveedor suspendido? */
 export const isSuspendedDomain = (domain) => SUSPENDED_DOMAINS.has(String(domain || '').toLowerCase());
 
 /** Quita filas ({ slug }) o slugs sueltos que estén suspendidos. */
