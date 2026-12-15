@@ -27,7 +27,7 @@ export const ChileSummary: React.FC<{ year: number }> = ({ year }) => (
       <p>
         <strong>EcoHosting.cl ocupa el segundo lugar</strong> con una buena promoción de entrada, aunque el valor sube al
         renovar. Ambos superan ampliamente a proveedores con «precios trampa» como HostGator (que sube fuertemente en la
-        renovación) o Hosting.cl (el más caro del grupo). No publicamos cifras: consulta el precio vigente en el sitio de
+        renovación). No publicamos cifras: consulta el precio vigente en el sitio de
         cada proveedor.
       </p>
     </div>

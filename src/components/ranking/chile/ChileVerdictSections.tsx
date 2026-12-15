@@ -44,7 +44,6 @@ export const ChileWinnerAnalysis: React.FC<{ year: number }> = ({ year }) => (
           items={[
             'Precio estable: sin cambios en la renovación',
             'Sin precios trampa ni aumentos sorpresa',
-            'Más económico que Hosting.cl en el mismo tipo de plan',
             'Mejor valor real a largo plazo',
           ]}
         />
@@ -62,8 +61,7 @@ export const ChileWinnerAnalysis: React.FC<{ year: number }> = ({ year }) => (
       <Callout tone="caution" title="Cuidado con precios trampa" className="bg-white">
         <p>
           HostGator promociona un valor bajo de entrada pero{' '}
-          <strong className="font-semibold text-ink">lo sube fuertemente en la renovación</strong>. Hosting.cl se mantiene{' '}
-          <strong className="font-semibold text-ink">como el más caro del grupo incluso con descuentos</strong>. Revisa
+          <strong className="font-semibold text-ink">lo sube fuertemente en la renovación</strong>. Revisa
           siempre el valor de renovación en el sitio oficial.
         </p>
       </Callout>
