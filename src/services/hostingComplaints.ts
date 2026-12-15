@@ -34,13 +34,6 @@ const complaintData: Record<string, ComplaintInfo> = {
     reclamosUrl: "https://www.reclamos.cl/busqueda?concepto=hostgator.cl"
   },
   
-  // Hosting.cl - AS265839
-  "AS265839": {
-    count: 8,
-    level: 'medium',
-    reclamosUrl: "https://www.reclamos.cl/busqueda?concepto=hosting.cl"
-  },
-  
   // BlueHosting.cl - AS52368 (ZAM LTDA)
   "AS52368": {
     count: 8,
@@ -101,7 +94,6 @@ export const detectProviderFromASN = (asn: string, ispName: string): string | nu
     'AS266879': 'HostingPlus',
     'AS266855': 'EcoHosting', 
     'AS19871': 'HostGator',
-    'AS265839': 'Hosting.cl',
     'AS52368': 'BlueHosting.cl',
     'AS263702': 'GRUPO ZGH SPA'
   };
@@ -116,7 +108,6 @@ export const detectProviderFromASN = (asn: string, ispName: string): string | nu
   if (lowerIspName.includes('hostingplus')) return 'HostingPlus';
   if (lowerIspName.includes('ecohosting')) return 'EcoHosting';
   if (lowerIspName.includes('hostgator')) return 'HostGator';
-  if (lowerIspName.includes('hosting.cl')) return 'Hosting.cl';
   if (lowerIspName.includes('planetahosting')) return 'PlanetaHosting';
   if (lowerIspName.includes('zam ltda') || lowerIspName.includes('bluehosting')) return 'BlueHosting.cl';
   if (lowerIspName.includes('grupo zgh') || lowerIspName.includes('zgh spa')) return 'GRUPO ZGH SPA';

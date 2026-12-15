@@ -19,7 +19,7 @@ import { AsnResultsTable, AsnSourceLine } from '@/components/herramientas/AsnSha
 // Búsquedas que arman el directorio chileno.
 const CHILEAN_PROVIDERS = [
   'chile', 'claro', 'entel', 'movistar', 'vtr', 'gtd', 'mundo', 'tie', 'netline',
-  'hosting.cl', 'netuno', 'rdc', 'redvoiss', 'solucionhost', 'hostingplus',
+  'netuno', 'rdc', 'redvoiss', 'solucionhost', 'hostingplus',
   'ecohosting', 'pluschile', 'webhost', 'gigas'
 ];
 

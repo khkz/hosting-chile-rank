@@ -75,7 +75,6 @@ export const lookupASN = async (ip: string): Promise<ASNInfo> => {
   // Fallback: Try to determine based on known Chilean patterns with updated ASNs
   try {
     const knownChileanISPs = [
-      { range: '201.148.104', asn: 'AS265839', isp: 'HOSTING.CL' },
       { range: '186.64.115', asn: 'AS52368', isp: 'ZAM LTDA (SolucionHost)' },
       { range: '200.27', asn: 'AS266879', isp: 'HostingPlus' },
       { range: '190.98', asn: 'AS22047', isp: 'VTR Banda Ancha' },

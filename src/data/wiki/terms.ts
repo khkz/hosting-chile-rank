@@ -6475,7 +6475,7 @@ Resultado: 200.14.86.144
 \`\`\`dns
 ; Zona miempresa.cl
 $TTL 3600
-@               IN SOA  ns1.hosting.cl. admin.miempresa.cl. (
+@               IN SOA  ns1.tuproveedor.cl. admin.miempresa.cl. (
                     2025011501  ; Serial
                     7200        ; Refresh  
                     3600        ; Retry
@@ -6483,8 +6483,8 @@ $TTL 3600
                     86400 )     ; Minimum TTL
 
 ; Nameservers
-@               IN NS   ns1.hosting.cl.
-@               IN NS   ns2.hosting.cl.
+@               IN NS   ns1.tuproveedor.cl.
+@               IN NS   ns2.tuproveedor.cl.
 
 ; A Records - IPv4
 @               IN A    200.14.86.144
@@ -6504,7 +6504,7 @@ shop            IN CNAME www.miempresa.cl.
 @               IN MX   20 backup-mail.miempresa.cl.
 
 ; TXT Records - Verification/SPF
-@               IN TXT  "v=spf1 include:hosting.cl ~all"
+@               IN TXT  "v=spf1 include:_spf.tuproveedor.cl ~all"
 @               IN TXT  "google-site-verification=abc123..."
 _dmarc          IN TXT  "v=DMARC1; p=quarantine; rua=mailto:dmarc@miempresa.cl"
 \`\`\`

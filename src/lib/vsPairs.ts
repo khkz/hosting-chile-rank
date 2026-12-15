@@ -5,7 +5,7 @@ import { isSuspendedProvider } from '@/config/suspendedProviders';
 // así que no generan comparativas, alternativas ni guías de migración.
 export const ALL_CATALOG_SLUGS: readonly string[] = [
   'hostingplus','ecohosting','powerhost','hostgator','bluehost','cloudhosting',
-  '1hosting-cl','fullhosting','prohosting','hn','hostingcl','fasthosting',
+  '1hosting-cl','fullhosting','prohosting','hn','fasthosting',
   'hosting24','planetahosting','inc-cl','webhosting','smarthost','godaddy','hostingchile'
 ].filter((s) => !isSuspendedProvider(s));
 
@@ -15,7 +15,7 @@ export const ANCHORS = [ANCHOR_HOSTINGPLUS, ANCHOR_ECOHOSTING] as const;
 
 // Competitors targeted by /migrar-de/:slug landings
 export const MIGRATION_COMPETITORS: readonly string[] = [
-  'hostgator','bluehost','godaddy','hostingcl','planetahosting','fasthosting','cloudhosting','webhosting'
+  'hostgator','bluehost','godaddy','planetahosting','fasthosting','cloudhosting','webhosting'
 ].filter((s) => !isSuspendedProvider(s));
 
 export interface VsPair {

@@ -94,7 +94,7 @@ async function fetchAlternativasRoutes(slugs) {
   return slugs.filter(s => s !== 'hostingplus' && s !== 'ecohosting').map(s => `/alternativas-a/${s}`);
 }
 
-const MIGRATION_COMPETITORS = ['hostgator','bluehost','godaddy','hostingcl','planetahosting','fasthosting','cloudhosting','webhosting'];
+const MIGRATION_COMPETITORS = ['hostgator','bluehost','godaddy','planetahosting','fasthosting','cloudhosting','webhosting'];
 async function fetchMigrarRoutes(slugs) {
   return MIGRATION_COMPETITORS.filter(s => slugs.includes(s)).map(s => `/migrar-de/${s}`);
 }

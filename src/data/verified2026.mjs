@@ -72,14 +72,6 @@ export const VERIFIED_PRICING = {
     detail:
       '20 GB, 1 dominio. Precio de lista del Plan Estándar 1 a la fecha de revisión.',
   },
-  hostingcl: {
-    plan: 'PYME',
-    annualNetCLP: 159900,
-    tax: 'neto',
-    category: 'shared',
-    label: '$159.900 + IVA/año',
-    detail: '10 GB. PYME PLUS $229.900 + IVA/año y PYME MAX $299.900 + IVA/año.',
-  },
   hostinger: {
     plan: 'Hosting compartido',
     annualNetCLP: null,
@@ -155,7 +147,6 @@ export const PIT_CHILE_MEMBERS = {
 export const PIT_CHILE_ABSENT = [
   'AS266879',
   'AS266855',
-  'AS265839',
   'AS263826',
   'AS263700',
   'AS64111',
@@ -200,11 +191,6 @@ export const CORPORATE_FACTS = {
     legal: 'Servicios Informáticos Hostname Limitada',
     rut: '76.096.415-8',
     note: '',
-  },
-  hostingcl: {
-    legal: null,
-    rut: null,
-    note: 'LACNIC registra el holder de AS265839 y AS274233 como la marca «HOSTING.CL». No hay registro público que ligue esos ASN a una razón social determinada.',
   },
 };
 

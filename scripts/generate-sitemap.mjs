@@ -6,7 +6,7 @@ const require = createRequire(import.meta.url);
 const providers = require('./providers.json');
 
 // Slugs de comparativas vs/ rivales (sitios de comparación falsa)
-const VS_RIVALS = ['comparahosting', 'rankinghosting'];
+const VS_RIVALS = ['rankinghosting'];
 
 // Anon key hardcoded fallback (mismo valor público de src/integrations/supabase/client.ts).
 // CRÍTICO: en el deploy real de Lovable NO están seteadas las envs SUPABASE_*, así que
@@ -192,7 +192,7 @@ const generateMainSitemap = (companySlugs = [], countryProviders = []) => {
     .join('');
 
   // Landings de migración (8 competidores objetivo)
-  const migrationSlugs = ['hostgator','bluehost','godaddy','hostingcl','planetahosting','fasthosting','cloudhosting','webhosting'];
+  const migrationSlugs = ['hostgator','bluehost','godaddy','planetahosting','fasthosting','cloudhosting','webhosting'];
   const migrarUrls = migrationSlugs
     .filter(s => verifiedSlugs.includes(s))
     .map(s => urlTag(`${ROOT}/migrar-de/${s}`, '0.8', 'weekly'))

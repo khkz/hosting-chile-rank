@@ -47,7 +47,7 @@ const EstudioHostingChile2026: React.FC = () => {
     '@context': 'https://schema.org',
     '@type': 'Report',
     name: 'Investigación del Mercado de Hosting en Chile 2026',
-    headline: 'Top 11 proveedores de hosting en Chile: ASN, precios, reputación y comparadores con vínculo comercial',
+    headline: 'Top 10 proveedores de hosting en Chile: ASN, precios, reputación y comparadores con vínculo comercial',
     datePublished: PUBLISHED,
     dateModified: VERIFICATION_DATE_ISO,
     inLanguage: 'es-CL',
@@ -107,13 +107,13 @@ const EstudioHostingChile2026: React.FC = () => {
         <title>Estudio Hosting Chile 2026 · ASN, precios y comparadores afiliados | EligeTuHosting</title>
         <meta
           name="description"
-          content="Estudio editorial del mercado de hosting en Chile 2026: 11 proveedores con ASN, razón social, precios en CLP y reputación pública. Metodología y pesos publicados."
+          content="Estudio editorial del mercado de hosting en Chile 2026: 10 proveedores con ASN, razón social, precios en CLP y reputación pública. Metodología y pesos publicados."
         />
         <link rel="canonical" href="https://eligetuhosting.cl/estudio-hosting-chile-2026" />
         <meta property="og:title" content="Estudio Hosting Chile 2026 · ASN, precios y comparadores afiliados" />
         <meta
           property="og:description"
-          content="Top 11 proveedores con ASN en LACNIC, precios anualizados en CLP, reputación pública y auditoría de comparadores con vínculo comercial."
+          content="Top 10 proveedores con ASN en LACNIC, precios anualizados en CLP, reputación pública y auditoría de comparadores con vínculo comercial."
         />
         <meta property="og:url" content="https://eligetuhosting.cl/estudio-hosting-chile-2026" />
         <meta property="og:type" content="article" />
@@ -142,7 +142,7 @@ const EstudioHostingChile2026: React.FC = () => {
           title="Estudio del Mercado de Hosting en Chile 2026"
           lead={
             <>
-              Top 11 proveedores con ASN en LACNIC, razón social, precios anualizados en CLP y reputación pública. Incluye
+              Top 10 proveedores con ASN en LACNIC, razón social, precios anualizados en CLP y reputación pública. Incluye
               una revisión documentada de los principales <strong className="text-ink">comparadores con vínculo comercial</strong>{' '}
               que aparecen en Google.cl.
             </>
@@ -215,7 +215,7 @@ const EstudioHostingChile2026: React.FC = () => {
                     <strong className="text-ink">Hallazgo principal:</strong> varios de los «comparadores de hosting» que
                     ranquean en Google.cl mantienen <strong className="text-ink">vínculo comercial</strong> con los
                     proveedores que listan, mediante enlaces de afiliado que monetizan cada venta. Documentamos los casos de{' '}
-                    <strong className="text-ink">comparahosting.cl</strong>, <strong className="text-ink">rankinghosting.cl</strong>{' '}
+                    <strong className="text-ink">rankinghosting.cl</strong>{' '}
                     y <strong className="text-ink">mejorhosting.cl</strong> distinguiendo lo verificado de lo no demostrado.
                   </p>
                 </Callout>
@@ -242,9 +242,9 @@ const EstudioHostingChile2026: React.FC = () => {
 
             <section aria-labelledby="fichas">
               <div className="prose">
-                <h2 id="fichas">4. Top 11 proveedores — fichas detalladas</h2>
+                <h2 id="fichas">4. Top 10 proveedores — fichas detalladas</h2>
                 <p>
-                  Este estudio cubre 11 proveedores; el ranking de portada muestra el Top 10 y no incluye a{' '}
+                  Este estudio cubre 10 proveedores; el ranking de portada muestra el Top 10 y no incluye a{' '}
                   <strong>DonWeb / Dattatec</strong>, que aquí se lista por su relevancia regional aunque aloja en Argentina.
                 </p>
               </div>
@@ -273,13 +273,10 @@ const EstudioHostingChile2026: React.FC = () => {
               <p>
                 Por <strong>red efectivamente desplegada</strong> (prefijos originados y peering), el orden es:{' '}
                 <strong>Hostname.cl (23 prefijos, PIT Chile) · PowerHost (15 prefijos, PIT Chile + 9 IXP
-                internacionales) · Linets (10) · EcoHosting (6) · Hosting.cl (5) · Gigas Chile (3) · BlueHosting (3)</strong>.
+                internacionales) · Linets (10) · EcoHosting (6) · Gigas Chile (3) · BlueHosting (3)</strong>.
                 HostingPlus tiene ASN asignado pero <strong>0 prefijos IPv4 originados</strong>. Con ASN propio menor:
                 BlueHosting e iHosting; el ASN de HostingNet (AS272144) figura <strong>inactivo desde mayo de 2024</strong>.{' '}
                 <strong>Sin ASN propio</strong>: PlanetaHosting, SolucionHost, WebHosting.cl, Microhost, Cinetic y Sered Chile.
-              </p>
-              <p>
-                Aclaración: <strong>Hostname y Hosting.cl son entidades distintas</strong>, con distinto RUT y distinto ASN.
               </p>
               <p>
                 Para un <strong>departamento TI corporativo</strong>, el criterio de red propia favorece a PowerHost y

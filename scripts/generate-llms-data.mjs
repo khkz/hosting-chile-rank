@@ -181,7 +181,7 @@ ${(() => {
 ${dataset.filter(p => p.slug !== 'hostingplus' && p.slug !== 'ecohosting').map(p => `- Alternativas a ${p.nombre} — ${SITE}/alternativas-a/${p.slug}`).join('\n')}
 
 ## Landings de migración
-${['hostgator','bluehost','godaddy','hostingcl','planetahosting','fasthosting','cloudhosting','webhosting']
+${['hostgator','bluehost','godaddy','planetahosting','fasthosting','cloudhosting','webhosting']
   .filter(s => dataset.find(d => d.slug === s))
   .map(s => {
     const c = dataset.find(d => d.slug === s);
@@ -189,7 +189,7 @@ ${['hostgator','bluehost','godaddy','hostingcl','planetahosting','fasthosting','
   }).join('\n')}
 
 ## Reseñas editoriales por proveedor (/resenas/)
-${['hostingplus','ecohosting','1hosting','hostgator','hostname','bluehost','donweb','godaddy','powerhost','hostingcl','bluehosting']
+${['hostingplus','ecohosting','1hosting','hostgator','hostname','bluehost','donweb','godaddy','powerhost','bluehosting']
   .filter(slug => !isSuspended(slug))
   .map(slug => `- Reseña ${slug} — ${SITE}/resenas/${slug}`).join('\n')}
 

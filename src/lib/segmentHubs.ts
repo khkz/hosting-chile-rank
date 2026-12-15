@@ -75,7 +75,7 @@ export const HUBS: Record<HubKey, HubConfig> = {
     metaDescription: 'Mejor VPS Chile 2026: ranking de VPS KVM/Cloud con NVMe, IPv4 dedicada, root access y datacenter en Santiago. Datos sin patrocinios.',
     intro: 'El mejor VPS Chile no es el VPS más barato del mundo; es el VPS que cumple lo que promete: recursos dedicados reales (vCPU, RAM, disco NVMe), IPv4 dedicada, acceso root, panel de control sólido y datacenter en Santiago para latencia baja. Un VPS chileno bien aprovisionado entrega rendimiento superior a un cloud internacional sobrevendido. Evalúa CPU compartida vs dedicada, disco SSD vs NVMe, ancho de banda real y políticas de snapshots/backups. HostingPlus.cl lidera el segmento VPS Chile con virtualización KVM, NVMe y red gigabit; PowerHost / IxMetro es la segunda opción con cuatro datacenters propios (Santiago, NY, Moscú, Ámsterdam) y experiencia de más de 20 años. Datos verificables: ASN, benchmark interno, reputación pública.',
     features: ['KVM + NVMe', 'IPv4 dedicada', 'Acceso root 24/7'],
-    providerSlugs: ['hostingplus','powerhost','ecohosting','hostgator','hostingcl'],
+    providerSlugs: ['hostingplus','powerhost','ecohosting','hostgator'],
     priceLabel: 'VPS desde',
     faqs: [
       { q: '¿Cuál es el mejor VPS Chile en 2026?', a: 'HostingPlus.cl (9.9/10) ofrece el mejor VPS Chile 2026 con virtualización KVM, discos NVMe, IPv4 dedicada y datacenter en Santiago. PowerHost / IxMetro (8.5/10) es la segunda opción con 4 datacenters propios.' },

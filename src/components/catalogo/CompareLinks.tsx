@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 
 // Proveedores con guía de migración publicada.
-const MIGRATION_SLUGS = ['hostgator', 'bluehost', 'godaddy', 'hostingcl', 'planetahosting', 'fasthosting', 'webhosting'];
+const MIGRATION_SLUGS = ['hostgator', 'bluehost', 'godaddy', 'planetahosting', 'fasthosting', 'webhosting'];
 
 interface CompareLinksProps {
   slug: string;

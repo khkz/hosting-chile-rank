@@ -112,9 +112,11 @@ export const EstudioFichas: React.FC = () => (
           </Callout>
         )}
 
-        <p className="t-small mt-4 text-ink-2">
-          <strong className="text-ink">Nota crítica:</strong> {p.critical}
-        </p>
+        {p.critical && (
+          <p className="t-small mt-4 text-ink-2">
+            <strong className="text-ink">Nota crítica:</strong> {p.critical}
+          </p>
+        )}
       </article>
     ))}
     <p className="t-meta">{PRICING_FOOTNOTE}</p>

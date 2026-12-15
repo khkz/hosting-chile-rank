@@ -38,15 +38,6 @@ const CONGLOMERATE_MAP: Record<string, string> = {
   oracle: "Oracle Cloud",
   alibaba: "Alibaba Cloud",
   tencent: "Tencent Cloud",
-  // ── Grupo Hosting.cl (Chile) ──
-  "hosting.cl": "Grupo Casamayor",
-  ninjahosting: "Grupo Casamayor",
-  planetahosting: "Grupo Casamayor",
-  hostingcenter: "Grupo Casamayor",
-  comparahosting: "Grupo Casamayor",
-  ihost: "Grupo Casamayor",
-  todohosting: "Grupo Casamayor",
-  "iswl": "Grupo Casamayor",
   // ── Grupo Hostname ──
   hostname: "Grupo Hostname",
   "host.cl": "Grupo Hostname",
@@ -64,13 +55,6 @@ interface MonopolyResult {
 
 // ── Known brand aliases (domain → group) ──
 const BRAND_ALIASES: Record<string, string> = {
-  "hosting.cl": "Grupo Casamayor",
-  "ninjahosting.cl": "Grupo Casamayor",
-  "planetahosting.cl": "Grupo Casamayor",
-  "hostingcenter.cl": "Grupo Casamayor",
-  "comparahosting.cl": "Grupo Casamayor",
-  "ihost.cl": "Grupo Casamayor",
-  "todohosting.cl": "Grupo Casamayor",
   // ── Grupo Hostname ──
   "hostname.cl": "Grupo Hostname",
   "hn.cl": "Grupo Hostname",

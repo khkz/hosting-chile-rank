@@ -93,26 +93,6 @@ export const hostingProviders: ChileGuideProvider[] = [
     complaints: getComplaintInfo("AS19871")
   },
   {
-    name: "Hosting.cl",
-    slug: "hostingcl",
-    logo: "/logo-hostingcl.svg",
-    rating: 8.9,
-    uptime: "99.91%",
-    velocidad: "B",
-    precio: "Consultar",
-    precioDestacado: "Consultar en el sitio oficial",
-    datacenter: "Santiago, Chile",
-    litespeed: false,
-    waf: false,
-    backups: true,
-    ssl: true,
-    garantia: "7 días",
-    destacado: false,
-    url: "https://www.hosting.cl/",
-    asn: "AS265839",
-    complaints: getComplaintInfo("AS265839")
-  },
-  {
     name: "PlanetaHosting.cl",
     slug: "planetahosting",
     logo: "/logo-planetahosting.svg",

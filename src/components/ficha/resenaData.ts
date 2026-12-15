@@ -30,7 +30,6 @@ export const RESENA_TO_CATALOG: Record<string, string | null> = {
   donweb: 'donweb',
   godaddy: 'godaddy',
   powerhost: 'powerhost',
-  hostingcl: 'hostingcl',
   bluehosting: 'bluehost',
 };
 
@@ -208,25 +207,6 @@ export const hostingData: Record<string, ResenaHosting> = {
     url: 'https://www.powerhost.cl/'
   },
 
-  'hostingcl': {
-    name: 'Hosting.cl',
-    logo: 'https://logo.clearbit.com/hosting.cl',
-    rating: 8.4,
-    description: 'Hosting.cl es un proveedor chileno con datacenter propio en Santiago y ASN AS265839. Arrastra reclamos públicos repetidos entre 2012 y 2025 que se deben considerar. Nota editorial: Hosting.cl publicita "100% uptime", una garantía técnicamente imposible de cumplir; los SLA serios del sector rondan el 99,9%.',
-    pros: [
-      'Datacenter propio en Santiago (baja latencia local)',
-      'ASN propio AS265839 verificable',
-      'Servidores con LiteSpeed y WAF incluidos',
-      'Backups diarios y dominio .CL en planes anuales'
-    ],
-    cons: [
-      'Publicita "100% uptime", garantía técnicamente imposible de cumplir (SLA realista del sector: 99,9%)',
-      'Reclamos públicos recurrentes entre 2012 y 2025 en Reclamos.cl',
-      'Planes PYME desde $159.900 + IVA/año',
-      'Tiempos de respuesta de soporte variables según horario'
-    ],
-    url: 'https://www.hosting.cl/'
-  },
   'bluehosting': {
     name: 'BlueHosting.cl',
     logo: 'https://logo.clearbit.com/bluehosting.cl',

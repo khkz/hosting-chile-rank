@@ -22,7 +22,7 @@ export interface Provider {
   reputation: string;
   type: 'cl-asn' | 'cl-no-asn' | 'intl';
   affiliateNote?: string;
-  critical: string;
+  critical?: string;
   innovations?: {
     title: string;
     items: { label: string; desc: string; url: string }[];
@@ -116,31 +116,9 @@ export const PROVIDERS: Provider[] = [
     diff: `Único junto a PowerHost con conexión verificada al PIT Chile: ${pitChileLabel('AS262256')}`,
     reputation: 'Trayectoria sólida en B2B; perfil bajo en reclamos públicos',
     type: 'cl-asn',
-    critical: 'Hostname y Hosting.cl son entidades distintas (distinto RUT y distinto ASN).',
   },
   {
     rank: 5,
-    name: 'Hosting.cl',
-    legal: 'Marca «HOSTING.CL» (holder registrado en LACNIC)',
-    asn: 'AS265839 + AS274233',
-    asnPrefixes: '5 IPv4 + 1 IPv6 originados (RIPEstat)',
-    dc: 'Infraestructura declarada propia en Santiago',
-    dcTenancy: 'declarado',
-    panel: 'cPanel / Plesk, entornos LiteSpeed',
-    shared: VERIFIED_PRICING.hostingcl.label,
-    sharedNote: VERIFIED_PRICING.hostingcl.detail,
-    phone: '+56 2 2411 0300',
-    diff: '100% SSD/NVMe, LiteSpeed, anti-malware y anti-DDoS, soporte 365 días',
-    reputation:
-      'Trustpilot mixto · varios reclamos individuales en reclamos.cl 2012-2025 (bloqueo de dominios, conflictos de portabilidad)',
-    type: 'cl-asn',
-    affiliateNote:
-      'comparahosting.cl monetiza con enlaces de afiliado WHMCS (aff=) hacia Hosting.cl, PlanetaHosting y HostingCenter',
-    critical:
-      'LACNIC registra el holder de AS265839 y AS274233 como la marca «HOSTING.CL»; no hay registro público que ligue esos ASN a una razón social determinada, por lo que no afirmamos ese vínculo. No está conectado al PIT Chile. A transparentar: el patrón reiterado de reclamos por bloqueo de dominios y portabilidad.',
-  },
-  {
-    rank: 6,
     name: 'BlueHosting',
     legal: 'Informática BlueHosting Limitada',
     rut: '76.102.497-3',
@@ -159,7 +137,7 @@ export const PROVIDERS: Provider[] = [
       'El RUT 76.102.497-3 corresponde a Informática BlueHosting Limitada; Haulmer Chile SpA tiene RUT 76.795.561-8. Son dos personas jurídicas distintas con relación comercial entre ellas, no una matriz atribuible por RUT. No está conectado al PIT Chile.',
   },
   {
-    rank: 7,
+    rank: 6,
     name: 'Gigas Hosting Chile',
     legal: 'Gigas Hosting Chile SpA (grupo Gigas, España)',
     asn: 'AS263700',
@@ -175,7 +153,7 @@ export const PROVIDERS: Provider[] = [
     critical: 'Orientado a cloud privada y servicios gestionados más que a hosting compartido. No está conectado al PIT Chile.',
   },
   {
-    rank: 8,
+    rank: 7,
     name: 'PlanetaHosting',
     legal: 'Planetahosting.cl Ltda.',
     asn: undefined,
@@ -191,7 +169,7 @@ export const PROVIDERS: Provider[] = [
     critical: 'Sin ASN propio. Historial público de reclamos listado de forma neutral.',
   },
   {
-    rank: 9,
+    rank: 8,
     name: 'SolucionHost',
     legal: 'No publicada',
     asn: undefined,
@@ -208,7 +186,7 @@ export const PROVIDERS: Provider[] = [
     critical: 'Precios bajos para microemprendedores, con el peor perfil de reclamación pública del Top 10.',
   },
   {
-    rank: 10,
+    rank: 9,
     name: 'Hostinger',
     legal: 'Hostinger International Ltd. (Lituania)',
     dc: 'São Paulo, Brasil (no hay DC chileno)',
@@ -225,7 +203,7 @@ export const PROVIDERS: Provider[] = [
       'Precio de entrada bajo solo prepagando 48 meses; renueva a USD 10,99/mes. Alertas para CL: sin documento tributario nacional, latencia desde São Paulo, sin soporte telefónico. El sitio oficial es hostinger.com — hostinger.cl no pertenece a Hostinger.',
   },
   {
-    rank: 11,
+    rank: 10,
     name: 'DonWeb / Dattatec',
     legal: 'Dattatec.com SRL (Argentina)',
     asn: 'Sí en AR, no chileno',
@@ -253,15 +231,6 @@ export interface AffiliateCase {
 }
 
 export const AFFILIATE_CASES: AffiliateCase[] = [
-  {
-    domain: 'comparahosting.cl',
-    link: 'Vinculado comercialmente a Hosting.cl, PlanetaHosting y HostingCenter (afiliación WHMCS)',
-    evidence:
-      'Todos los CTA «Visitar Hosting» son enlaces de referido WHMCS: panel.hosting.cl/aff.php?aff=167 · panel.planetahosting.cl/aff.php?aff=78 · panel.hostingcenter.cl/aff.php?aff=1 · panel.ihost.cl/aff.php?aff=19 · panel.ninjahosting.cl/aff.php?aff=3 · clientes.freehost.cl/aff.php?aff=10 · dehosting.net/whmcs/aff.php?aff=5. Sin razón social ni RUT publicados.',
-    topPattern: '#1 Hosting.cl (9.9) · #2 PlanetaHosting.cl (9.5) · #3 HostingCenter.cl (9.4)',
-    citation: 'comparahosting.cl (inspección directa de CTAs, 28-08-2026)',
-    status: 'verificado',
-  },
   {
     domain: 'rankinghosting.cl',
     link: 'Vinculado comercialmente a la red HostingNet (Telecomunicaciones HostingNet SpA · AS272144)',
@@ -293,7 +262,6 @@ export const SELF_PROMO = [
 export const TIER1_ROWS = [
   { name: 'PowerHost / IxMetro', asn: 'AS263237', legal: 'PowerHost Telecom SpA', prefixes: '15 originados' },
   { name: 'Hostname.cl', asn: 'AS262256', legal: 'Servicios Informáticos Hostname Limitada', prefixes: '23 originados' },
-  { name: 'Hosting.cl', asn: 'AS265839 + AS274233', legal: 'Marca «HOSTING.CL» (holder LACNIC)', prefixes: '5 + 1 v6' },
   { name: 'Linets', asn: 'AS263826', legal: 'Linets Chile SpA', prefixes: '10 originados' },
   { name: 'Gigas Hosting Chile', asn: 'AS263700', legal: 'Gigas Hosting Chile SpA', prefixes: '3 originados' },
   { name: 'HostingPlus', asn: 'AS266879', legal: 'Pluschile Internet Ltda.', prefixes: '0 v4 / 1 v6' },

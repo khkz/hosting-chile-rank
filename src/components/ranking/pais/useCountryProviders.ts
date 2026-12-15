@@ -1,3 +1,4 @@
+import { redactSuspendedRows } from '@/config/suspendedProviders';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { isHiddenProvider } from '@/lib/providerLinks';
@@ -20,6 +21,6 @@ export const useCountryProviders = (slug: string, code: CountryCode, enabled = t
         .eq('is_verified', true)
         .range(0, 999);
       if (error) throw error;
-      return (data ?? []).filter((c) => !isHiddenProvider(c.slug, c.website));
+      return redactSuspendedRows(data).filter((c) => !isHiddenProvider(c.slug, c.website));
     },
   });

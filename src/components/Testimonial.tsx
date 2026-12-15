@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import Section from '@/components/system/Section';
 import { ProvenanceTag, type Provenance } from '@/components/data/Provenance';
 import { ReviewModal } from '@/components/reviews/ReviewModal';
-import { excludeSuspended } from '@/config/suspendedProviders';
+import { excludeSuspended, redactSuspendedRows } from '@/config/suspendedProviders';
 
 interface CompanyRow {
   name: string;
@@ -89,7 +89,7 @@ const Testimonial = () => {
       )
         .order('ranking_position', { ascending: true })
         .limit(5);
-      return (data ?? []) as unknown as CompanyRow[];
+      return redactSuspendedRows(data) as unknown as CompanyRow[];
     },
     staleTime: 1000 * 60 * 30,
   });

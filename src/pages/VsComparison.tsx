@@ -25,27 +25,6 @@ interface Competitor {
 }
 
 const competitors: Record<string, Competitor> = {
-  comparahosting: {
-    slug: 'comparahosting',
-    name: 'ComparaHosting.cl',
-    fullDomain: 'comparahosting.cl',
-    corporateGroup: 'Vínculo comercial con Grupo Hosting',
-    parentCompanies: ['hosting.cl', 'planetahosting.cl'],
-    relatedSites: ['hosting.cl', 'planetahosting.cl', 'ninjahosting.cl', 'hostingcenter.cl', 'ihost.cl', 'todohosting.cl'],
-    asn: 'AS267804',
-    ipRange: '45.236.168.0/22',
-    isIndependent: false,
-    isFakeComparison: true,
-    whyFake:
-      'ComparaHosting.cl monetiza mediante enlaces de afiliado WHMCS (aff=) hacia hosting.cl, planetahosting.cl, hostingcenter.cl, ihost.cl, ninjahosting.cl, freehost.cl y dehosting.net, y posiciona esas marcas en los primeros lugares sin declarar la relación comercial. No afirmamos titularidad ni operación por parte de esas marcas: lo verificable es el vínculo comercial.',
-    evidencePoints: [
-      'Todos los CTA «Visitar Hosting» son enlaces de referido WHMCS con parámetro aff=',
-      'Comparte ASN (AS267804) y rango 45.236.168.0/22 con hosting.cl y planetahosting.cl',
-      'Posiciona sistemáticamente a hosting.cl y planetahosting.cl en #1 y #2',
-      'No publica razón social, RUT ni declaración de relación comercial',
-      'No publica metodología ni pesos de evaluación',
-    ],
-  },
   rankinghosting: {
     slug: 'rankinghosting',
     name: 'RankingHosting.cl',

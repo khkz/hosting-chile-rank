@@ -48,7 +48,6 @@ const proveedoresHosting = [
   "HostingPlus",
   "EcoHosting",
   "1Hosting",
-  "Hosting.cl",
   "PlanetaHosting",
   "Hostname",
   "WebHosting.cl",

@@ -16,14 +16,6 @@ export interface HostingASNMapping {
 // Known ASN mappings for Chilean hosting companies
 const knownHostingASNs: HostingASNMapping[] = [
   {
-    asnNumber: 'AS265839',
-    hostingCompany: 'Grupo Hosting',
-    companyLogo: '/logo-hostingcl.svg',
-    companyRating: 4.2,
-    companyUrl: 'https://www.hosting.cl',
-    companySlug: 'hostingcl'
-  },
-  {
     asnNumber: 'AS52368',
     hostingCompany: 'BlueHosting.cl',
     companyLogo: '/logo-bluehosting.svg',

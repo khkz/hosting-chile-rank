@@ -2,7 +2,12 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { getActiveCountryCode, type CountryCode } from '@/lib/country';
 import type { Tables } from '@/integrations/supabase/types';
-import { excludeSuspended, isSuspendedProvider } from '@/config/suspendedProviders';
+import {
+  excludeSuspended,
+  isSuspendedProvider,
+  redactSuspendedMentions,
+  redactSuspendedRows,
+} from '@/config/suspendedProviders';
 
 /**
  * Consultas del catálogo, el directorio, las fichas y las reseñas, reunidas en
@@ -28,7 +33,7 @@ export const useCatalogCompany = (slug: string | null | undefined) =>
         .eq('is_verified', true)
         .maybeSingle();
       if (error) throw error;
-      return data;
+      return redactSuspendedMentions(data);
     },
   });
 
@@ -47,7 +52,7 @@ export const useCatalogCompanies = () =>
           .eq('is_verified', true),
       ).order('overall_rating', { ascending: false });
       if (error) throw error;
-      return data;
+      return data ? redactSuspendedRows(data) : data;
     },
   });
 
@@ -84,7 +89,7 @@ export const useDirectoryCompanies = () =>
           .eq('country', getActiveCountryCode()),
       ).range(0, 999);
       if (error) throw error;
-      return data || [];
+      return redactSuspendedRows(data);
     },
   });
 
@@ -102,7 +107,7 @@ export const useCountryCompany = (code: CountryCode | undefined, slug: string | 
         .eq('slug', slug!)
         .maybeSingle();
       if (error) throw error;
-      return data;
+      return redactSuspendedMentions(data);
     },
   });
 
@@ -139,7 +144,7 @@ export const useCountryAlternatives = (code: CountryCode | undefined, slug: stri
           .eq('is_verified', true)
           .neq('slug', slug!),
       ).limit(20);
-      return data ?? [];
+      return redactSuspendedRows(data);
     },
   });
 

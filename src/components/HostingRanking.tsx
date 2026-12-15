@@ -13,7 +13,7 @@ import { PROVENANCE, ProvenanceTag, type Provenance } from './data/Provenance';
 import { Button } from '@/components/ui/button';
 import RankingRow, { type RankingCompany } from './ranking/RankingRow';
 import { cleanFeatures } from './ranking/rankingText';
-import { excludeSuspended } from '@/config/suspendedProviders';
+import { excludeSuspended, redactSuspendedRows } from '@/config/suspendedProviders';
 
 // ── Esqueleto de carga (sin animación) ──────────────────────────
 const RankingSkeleton = () => (
@@ -71,7 +71,7 @@ const HostingRanking = () => {
       ).order('ranking_position');
 
       if (error) throw error;
-      return data as unknown as Omit<RankingCompany, 'sortPosition'>[];
+      return redactSuspendedRows(data) as unknown as Omit<RankingCompany, 'sortPosition'>[];
     },
     staleTime: 5 * 60 * 1000,
   });

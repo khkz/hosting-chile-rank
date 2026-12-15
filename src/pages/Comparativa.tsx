@@ -68,14 +68,6 @@ const hostingProviders: HubProvider[] = [
     reseñaUrl: '/reseñas/hostname',
   },
   {
-    id: 'hostingcl', catalogSlug: 'hostingcl', name: 'Hosting.cl', logo: 'https://logo.clearbit.com/hosting.cl',
-    asn: 'AS265839', datacenter: 'Declarado propio', datacenterPlace: 'Santiago',
-    backups: 'Sí', backupFreq: null,
-    hasLiteSpeed: true, hasWAF: true, hasBackups: true,
-    priceLabel: VERIFIED_PRICING.hostingcl.label, priceCLP: VERIFIED_PRICING.hostingcl.annualNetCLP,
-    reseñaUrl: '/reseñas/hostingcl',
-  },
-  {
     id: 'bluehosting', catalogSlug: 'bluehost', name: 'BlueHosting.cl', logo: 'https://logo.clearbit.com/bluehosting.cl',
     asn: 'AS64111', datacenter: 'Infraestructura gestionada con Haulmer', datacenterPlace: 'Curicó',
     backups: 'Sí', backupFreq: null,

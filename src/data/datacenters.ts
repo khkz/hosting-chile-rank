@@ -207,14 +207,6 @@ export const rankingHosts: RankingHostDc[] = [
     fuente_url: 'https://www.prohosting.cl/',
   },
   {
-    nombre: 'Hosting.cl',
-    dc_declarado: 'Chile',
-    operador: null,
-    tipo: 'colocation',
-    estado: 'autodeclarado',
-    fuente_url: 'https://www.hosting.cl/',
-  },
-  {
     nombre: 'FastHosting.cl',
     dc_declarado: 'Santiago, Chile',
     operador: null,

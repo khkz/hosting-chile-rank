@@ -1,3 +1,4 @@
+import { redactSuspendedRows } from '@/config/suspendedProviders';
 import { useLocation, Link } from 'react-router-dom';
 import { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
@@ -40,7 +41,7 @@ const CountryLanding = () => {
         .eq('is_verified', true)
         .range(0, 999);
       if (error) throw error;
-      return (data || []).filter((c: any) => !isHiddenProvider(c.slug, c.website));
+      return redactSuspendedRows(data).filter((c: any) => !isHiddenProvider(c.slug, c.website));
     },
   });
 

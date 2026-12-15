@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { getActiveCountryCode } from '@/lib/country';
 import { filterVisibleProviders, isHiddenProvider } from '@/lib/providerLinks';
-import { excludeSuspended } from '@/config/suspendedProviders';
+import { excludeSuspended, redactSuspendedMentions, redactSuspendedRows } from '@/config/suspendedProviders';
 
 /**
  * Datos de las páginas de comparación (A vs B, alternativas, migrar y /vs).
@@ -39,7 +39,9 @@ export interface CompareCompany {
 const FIELDS =
   'id,slug,name,website,logo_url,overall_rating,updated_at,fecha_verificacion,datacenter_location,foundation_year,year_founded,corporate_group,total_reviews,verified_reviews,pros,cons,uptime_guarantee,has_ssl_free,has_migration_free,support_rating,price_rating,promo_price';
 
-const toCompany = (r: Record<string, unknown>): CompareCompany => ({
+const toCompany = (raw: Record<string, unknown>): CompareCompany => buildCompany(redactSuspendedMentions(raw));
+
+const buildCompany = (r: Record<string, unknown>): CompareCompany => ({
   id: String(r.id),
   slug: String(r.slug),
   name: String(r.name),
@@ -158,7 +160,7 @@ export const useCountryPair = (countryCode: string | null, a: string, b: string)
           .eq('country', countryCode as string)
           .in('slug', [a, b]),
       );
-      return ((data ?? []) as unknown as CountryPairCompany[]).map((c) => ({
+      return (redactSuspendedRows(data) as unknown as CountryPairCompany[]).map((c) => ({
         ...c,
         technologies: Array.isArray(c.technologies) ? c.technologies : null,
       }));
