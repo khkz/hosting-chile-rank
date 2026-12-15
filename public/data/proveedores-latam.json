@@ -11,7 +11,7 @@
       "code": "CL",
       "name": "Chile",
       "slug": "",
-      "total": 112,
+      "total": 110,
       "json": "/data/proveedores.json"
     },
     {
@@ -43,7 +43,7 @@
       "json": "/data/proveedores-ar.json"
     }
   ],
-  "total_proveedores": 166,
+  "total_proveedores": 165,
   "proveedores": [
     {
       "nombre": "HostingPlus Perú",
@@ -2515,22 +2515,6 @@
       "curado": false,
       "url_ficha": "https://eligetuhosting.cl/catalogo/tchile",
       "url_sitio": "https://www.tchile.com",
-      "fecha_actualizacion": "2026-06-20T22:09:27.173963+00:00",
-      "pais": "CL",
-      "datacenter_local": false
-    },
-    {
-      "nombre": "TecReamos",
-      "slug": "tecreamos",
-      "nota": null,
-      "precio_desde_clp": null,
-      "datacenter": "V Región (housing/colocation)",
-      "fundado": null,
-      "grupo_corporativo": null,
-      "verificado": true,
-      "curado": false,
-      "url_ficha": "https://eligetuhosting.cl/catalogo/tecreamos",
-      "url_sitio": "https://www.tecreamos.cl",
       "fecha_actualizacion": "2026-06-20T22:09:27.173963+00:00",
       "pais": "CL",
       "datacenter_local": false

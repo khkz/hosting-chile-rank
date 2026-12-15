@@ -17,15 +17,16 @@ Deno.test("el espejo coincide con src/config/suspendedProviders.json", async () 
   );
 });
 
-Deno.test("hostingcl, hosting-cl y dominiohosting quedan fuera; el resto se conserva", () => {
+Deno.test("hostingcl, hosting-cl, dominiohosting y tecreamos quedan fuera; el resto se conserva", () => {
   assertEquals(isSuspendedProvider("hostingcl"), true);
   assertEquals(isSuspendedProvider("hosting-cl"), true);
   assertEquals(isSuspendedProvider("dominiohosting"), true);
+  assertEquals(isSuspendedProvider("tecreamos"), true);
   assertEquals(isSuspendedProvider("1hosting-cl"), false);
   assertEquals(isSuspendedProvider("dominioschile"), false);
   assertEquals(isSuspendedProvider("planetahosting"), false);
   assertEquals(
-    withoutSuspended([{ slug: "hostingcl" }, { slug: "dominiohosting" }, { slug: "planetahosting" }, { slug: "hosting-cl" }]).map((r) => r.slug),
+    withoutSuspended([{ slug: "hostingcl" }, { slug: "dominiohosting" }, { slug: "tecreamos" }, { slug: "planetahosting" }, { slug: "hosting-cl" }]).map((r) => r.slug),
     ["planetahosting"],
   );
 });

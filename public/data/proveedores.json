@@ -6,7 +6,7 @@
   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
   "atribucion_requerida": "Fuente: EligeTuHosting.cl (https://eligetuhosting.cl)",
   "fecha_generacion": "2026-12-14T23:05:56.431Z",
-  "total_proveedores": 111,
+  "total_proveedores": 110,
   "proveedores": [
     {
       "nombre": "HostingPlus.cl",
@@ -874,20 +874,6 @@
       "curado": false,
       "url_ficha": "https://eligetuhosting.cl/catalogo/tchile",
       "url_sitio": "https://www.tchile.com",
-      "fecha_actualizacion": null
-    },
-    {
-      "nombre": "TecReamos",
-      "slug": "tecreamos",
-      "nota": null,
-      "precio_desde_clp": null,
-      "datacenter": "V Región (housing/colocation)",
-      "fundado": null,
-      "grupo_corporativo": null,
-      "verificado": true,
-      "curado": false,
-      "url_ficha": "https://eligetuhosting.cl/catalogo/tecreamos",
-      "url_sitio": "https://www.tecreamos.cl",
       "fecha_actualizacion": null
     },
     {
