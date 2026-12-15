@@ -17,6 +17,8 @@ import FaqList from '@/components/comparar/FaqList';
 import { useCompaniesBySlug, type CompareCompany } from '@/components/comparar/useCompareData';
 import { formatScore } from '@/lib/format';
 import { MIGRATION_COMPETITORS, ANCHOR_HOSTINGPLUS, ANCHOR_ECOHOSTING } from '@/lib/vsPairs';
+import { isSuspendedProvider } from '@/config/suspendedProviders';
+import NotFoundNoindex from '@/components/NotFoundNoindex';
 
 const ORIGIN = 'https://eligetuhosting.cl';
 
@@ -48,6 +50,7 @@ const MigrarDe: React.FC = () => {
   const isValid = !!slug && (MIGRATION_COMPETITORS as readonly string[]).includes(slug);
   const { data, isLoading } = useCompaniesBySlug(slug ? [slug, ANCHOR_HOSTINGPLUS, ANCHOR_ECOHOSTING] : [], isValid);
 
+  if (isSuspendedProvider(slug)) return <NotFoundNoindex />;
   if (!isValid) return <Navigate to="/catalogo" replace />;
   if (isLoading) return <LoadingShell />;
   const target = data?.find(d => d.slug === slug) ?? null;

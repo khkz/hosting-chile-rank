@@ -28,6 +28,7 @@ import { cn } from '@/lib/utils';
 import {
   VERIFIED_PRICING, PRICING_FOOTNOTE, COMMERCIAL_DISCLOSURE, VERIFICATION_DATE_HUMAN, VERIFICATION_DATE_ISO,
 } from '@/data/verified2026';
+import { isSuspendedProvider } from '@/config/suspendedProviders';
 
 // Datos revisados el 28-08-2026 (LACNIC RDAP, RIPEstat, PeeringDB, bgp.tools y webs oficiales).
 // Precios de entrada anualizados, netos salvo indicación expresa. El orden es una
@@ -82,7 +83,8 @@ const hostingProviders: HubProvider[] = [
     priceLabel: VERIFIED_PRICING.bluehosting.label, priceCLP: VERIFIED_PRICING.bluehosting.annualNetCLP,
     reseñaUrl: '/reseñas/bluehosting',
   },
-];
+// Los proveedores suspendidos (src/config/suspendedProviders) no entran en la tabla.
+].filter((p) => !isSuspendedProvider(p.catalogSlug));
 
 const FILTERS = [
   { key: 'liteSpeed', id: 'filtro-litespeed', label: 'LiteSpeed' },

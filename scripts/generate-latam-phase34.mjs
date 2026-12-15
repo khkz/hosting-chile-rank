@@ -9,6 +9,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { buildHtml, esc } from './lib/shell.mjs';
+import { withoutSuspended } from './lib/suspended-providers.mjs';
 
 const SB_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || 'https://oegvwjxrlmtwortyhsrv.supabase.co';
 const SB_KEY = process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9lZ3Z3anhybG10d29ydHloc3J2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDY0NjA4NzEsImV4cCI6MjA2MjAzNjg3MX0.ruA3v0xiTGgH2vubqAnWPgbvwSOlaVp7Oc0e2YeZq4M';
@@ -45,7 +46,7 @@ async function loadProvidersLatam() {
 }
 
 async function fetchCompanies(code) {
-  return sbFetch(`hosting_companies?select=id,slug,name,website,legal_name,corporate_group,datacenter_location,year_founded,technologies,contact_phone,contact_email,editorial_summary,updated_at,fecha_verificacion&country=eq.${code}&is_verified=eq.true&limit=999`);
+  return withoutSuspended(await sbFetch(`hosting_companies?select=id,slug,name,website,legal_name,corporate_group,datacenter_location,year_founded,technologies,contact_phone,contact_email,editorial_summary,updated_at,fecha_verificacion&country=eq.${code}&is_verified=eq.true&limit=999`));
 }
 
 async function fetchPings(ids) {
@@ -283,7 +284,7 @@ async function generateLatamHub() {
   const description = 'Directorios verificados de hosting en Chile, Perú, México, Colombia y Argentina. Datos abiertos CC-BY-4.0: razón social, datacenter, ASN, SSL, TTFB, reputación.';
   const totals = {};
   for (const cslug of Object.keys(COUNTRIES)) {
-    const rows = await sbFetch(`hosting_companies?select=id&country=eq.${COUNTRIES[cslug].code}&is_verified=eq.true&limit=999`);
+    const rows = withoutSuspended(await sbFetch(`hosting_companies?select=id,slug&country=eq.${COUNTRIES[cslug].code}&is_verified=eq.true&limit=999`));
     totals[cslug] = rows.length;
   }
   const items = Object.entries(COUNTRIES).map(([cslug, m]) => ({ cslug, m, total: totals[cslug] }));

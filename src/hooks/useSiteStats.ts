@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { getActiveCountryCode } from '@/lib/country';
+import { excludeSuspended } from '@/config/suspendedProviders';
 
 /**
  * Fuente única de las cifras del sitio (dominios analizados y proveedores del
@@ -24,10 +25,12 @@ export const useSiteStats = () => {
   const { data: companyCount, isError: companyError } = useQuery({
     queryKey: ['stats-company-count', getActiveCountryCode()],
     queryFn: async () => {
-      const { count, error } = await supabase
-        .from('hosting_companies')
-        .select('*', { count: 'exact', head: true })
-        .eq('country', getActiveCountryCode());
+      const { count, error } = await excludeSuspended(
+        supabase
+          .from('hosting_companies')
+          .select('*', { count: 'exact', head: true })
+          .eq('country', getActiveCountryCode()),
+      );
       if (error || count == null) throw error ?? new Error('sin conteo');
       return count;
     },

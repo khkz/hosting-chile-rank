@@ -1,7 +1,10 @@
 /**
  * Política de enlaces a sitios de proveedores y ocultamiento de proveedores dados de baja.
  * Solo presentación: NO modifica datos ni pipeline.
+ * Los proveedores suspendidos (src/config/suspendedProviders) también cuentan como ocultos.
  */
+
+import { isSuspendedProvider } from '@/config/suspendedProviders';
 
 export const DOFOLLOW_SLUGS = new Set(['hostingplus', 'ecohosting', 'hostingplus-pe', 'hostingplus-mx', 'hostingplus-co', 'hostingplus-ar']);
 export const DOFOLLOW_DOMAINS = ['hostingplus.cl', 'ecohosting.cl', 'hostingplus.pe', 'hostingplus.mx', 'hostingplus.com.co', 'hostingplus.com.ar'];
@@ -42,6 +45,7 @@ const matchDomain = (website: string | null | undefined, list: string[]) => {
 };
 
 export const isHiddenProvider = (slug?: string | null, website?: string | null): boolean => {
+  if (isSuspendedProvider(slug)) return true;
   if (slug && HIDDEN_SLUGS.has(String(slug).toLowerCase())) return true;
   return matchDomain(website, HIDDEN_DOMAINS);
 };

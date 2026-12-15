@@ -13,6 +13,7 @@ import { PROVENANCE, ProvenanceTag, type Provenance } from './data/Provenance';
 import { Button } from '@/components/ui/button';
 import RankingRow, { type RankingCompany } from './ranking/RankingRow';
 import { cleanFeatures } from './ranking/rankingText';
+import { excludeSuspended } from '@/config/suspendedProviders';
 
 // ── Esqueleto de carga (sin animación) ──────────────────────────
 const RankingSkeleton = () => (
@@ -60,13 +61,14 @@ const HostingRanking = () => {
   const { data: companies, isLoading } = useQuery({
     queryKey: ['ranking-companies'],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('hosting_companies')
-        .select('id, name, slug, website, logo_url, overall_rating, speed_rating, price_rating, is_independent, corporate_group, legal_name, foundation_year, ranking_position, is_recommended, ranking_features, ranking_badges, cta_text, cta_micro_copy, button_color, border_color, display_name_first, display_name_second, display_name_first_color, display_name_second_color, promo_price, original_price, price_period, updated_at')
-        .eq('country', getActiveCountryCode())
-        .eq('is_verified', true)
-        .not('ranking_position', 'is', null)
-        .order('ranking_position');
+      const { data, error } = await excludeSuspended(
+        supabase
+          .from('hosting_companies')
+          .select('id, name, slug, website, logo_url, overall_rating, speed_rating, price_rating, is_independent, corporate_group, legal_name, foundation_year, ranking_position, is_recommended, ranking_features, ranking_badges, cta_text, cta_micro_copy, button_color, border_color, display_name_first, display_name_second, display_name_first_color, display_name_second_color, promo_price, original_price, price_period, updated_at')
+          .eq('country', getActiveCountryCode())
+          .eq('is_verified', true)
+          .not('ranking_position', 'is', null),
+      ).order('ranking_position');
 
       if (error) throw error;
       return data as unknown as Omit<RankingCompany, 'sortPosition'>[];

@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { getActiveCountryCode, type CountryCode } from '@/lib/country';
 import type { Tables } from '@/integrations/supabase/types';
+import { excludeSuspended, isSuspendedProvider } from '@/config/suspendedProviders';
 
 /**
  * Consultas del catálogo, el directorio, las fichas y las reseñas, reunidas en
@@ -18,7 +19,7 @@ export const useCatalogCompany = (slug: string | null | undefined) =>
     queryKey: ['hosting-company', slug],
     enabled: !!slug,
     queryFn: async () => {
-      if (!slug) return null;
+      if (!slug || isSuspendedProvider(slug)) return null;
       const { data, error } = await supabase
         .from('hosting_companies')
         .select(`*, hosting_plans(*)`)
@@ -38,12 +39,13 @@ export const useCatalogCompanies = () =>
   useQuery({
     queryKey: ['hosting-companies'],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('hosting_companies')
-        .select(`*, hosting_plans(*)`)
-        .eq('country', getActiveCountryCode())
-        .eq('is_verified', true)
-        .order('overall_rating', { ascending: false });
+      const { data, error } = await excludeSuspended(
+        supabase
+          .from('hosting_companies')
+          .select(`*, hosting_plans(*)`)
+          .eq('country', getActiveCountryCode())
+          .eq('is_verified', true),
+      ).order('overall_rating', { ascending: false });
       if (error) throw error;
       return data;
     },
@@ -73,13 +75,14 @@ export const useDirectoryCompanies = () =>
   useQuery({
     queryKey: ['directorio-completo-all'],
     queryFn: async (): Promise<DirectoryCompany[]> => {
-      const { data, error } = await supabase
-        .from('hosting_companies')
-        .select(
-          'id, slug, name, website, overall_rating, is_curated, is_verified, contact_phone, contact_address, contact_hours, datacenter_location, corporate_group, legal_name, technologies, year_founded',
-        )
-        .eq('country', getActiveCountryCode())
-        .range(0, 999);
+      const { data, error } = await excludeSuspended(
+        supabase
+          .from('hosting_companies')
+          .select(
+            'id, slug, name, website, overall_rating, is_curated, is_verified, contact_phone, contact_address, contact_hours, datacenter_location, corporate_group, legal_name, technologies, year_founded',
+          )
+          .eq('country', getActiveCountryCode()),
+      ).range(0, 999);
       if (error) throw error;
       return data || [];
     },
@@ -91,6 +94,7 @@ export const useCountryCompany = (code: CountryCode | undefined, slug: string | 
     queryKey: ['country-provider-detail', code, slug],
     enabled: !!code && !!slug,
     queryFn: async () => {
+      if (isSuspendedProvider(slug)) return null;
       const { data, error } = await supabase
         .from('hosting_companies')
         .select('*')
@@ -127,13 +131,14 @@ export const useCountryAlternatives = (code: CountryCode | undefined, slug: stri
     queryKey: ['country-alternatives', code, slug],
     enabled: !!code && !!slug,
     queryFn: async () => {
-      const { data } = await supabase
-        .from('hosting_companies')
-        .select('slug, name, datacenter_location, corporate_group')
-        .eq('country', code!)
-        .eq('is_verified', true)
-        .neq('slug', slug!)
-        .limit(20);
+      const { data } = await excludeSuspended(
+        supabase
+          .from('hosting_companies')
+          .select('slug, name, datacenter_location, corporate_group')
+          .eq('country', code!)
+          .eq('is_verified', true)
+          .neq('slug', slug!),
+      ).limit(20);
       return data ?? [];
     },
   });
@@ -169,6 +174,7 @@ export const useCompanyCertifications = (companySlug: string) =>
   useQuery({
     queryKey: ['company-certifications', companySlug],
     queryFn: async (): Promise<CertificationRow[]> => {
+      if (isSuspendedProvider(companySlug)) return [];
       // Primero la empresa por slug
       const { data: company } = await supabase.from('hosting_companies').select('id').eq('slug', companySlug).single();
       if (!company) return [];
@@ -193,6 +199,7 @@ export const useApprovedReviews = (providerSlug: string) =>
   useQuery({
     queryKey: ['public-reviews-v2', providerSlug],
     queryFn: async () => {
+      if (isSuspendedProvider(providerSlug)) return [];
       const { data, error } = await supabase
         .from('reviews')
         .select('id, author_name, rating, comment, created_at')
@@ -220,10 +227,12 @@ export const useReviewableCompanies = (enabled: boolean) =>
     queryKey: ['companies-for-review-modal'],
     enabled,
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('hosting_companies')
-        .select('slug, name, ranking_position, overall_rating')
-        .eq('is_verified', true)
+      const { data, error } = await excludeSuspended(
+        supabase
+          .from('hosting_companies')
+          .select('slug, name, ranking_position, overall_rating')
+          .eq('is_verified', true),
+      )
         .order('ranking_position', { ascending: true, nullsFirst: false })
         .order('overall_rating', { ascending: false });
       if (error) throw error;

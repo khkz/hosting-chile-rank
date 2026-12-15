@@ -11,7 +11,7 @@
       "code": "CL",
       "name": "Chile",
       "slug": "",
-      "total": 113,
+      "total": 112,
       "json": "/data/proveedores.json"
     },
     {
@@ -43,7 +43,7 @@
       "json": "/data/proveedores-ar.json"
     }
   ],
-  "total_proveedores": 168,
+  "total_proveedores": 167,
   "proveedores": [
     {
       "nombre": "HostingPlus Perú",
@@ -1684,22 +1684,6 @@
       "url_ficha": "https://eligetuhosting.cl/catalogo/prohosting",
       "url_sitio": "https://www.prohosting.cl/",
       "fecha_actualizacion": "2026-06-11T12:14:02.877295+00:00",
-      "pais": "CL",
-      "datacenter_local": true
-    },
-    {
-      "nombre": "Hosting.cl",
-      "slug": "hostingcl",
-      "nota": 7.7,
-      "precio_desde_clp": null,
-      "datacenter": "Datacenter propio en Santiago, Chile",
-      "fundado": 1999,
-      "grupo_corporativo": "Grupo Hosting",
-      "verificado": true,
-      "curado": true,
-      "url_ficha": "https://eligetuhosting.cl/catalogo/hostingcl",
-      "url_sitio": "https://www.hosting.cl/",
-      "fecha_actualizacion": "2026-08-27T15:12:23.270039+00:00",
       "pais": "CL",
       "datacenter_local": true
     },

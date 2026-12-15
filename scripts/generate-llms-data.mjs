@@ -10,6 +10,7 @@
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { withoutSuspended, isSuspended } from './lib/suspended-providers.mjs';
 
 const SITE = 'https://eligetuhosting.cl';
 const NOW = new Date();
@@ -49,11 +50,11 @@ async function main() {
     return;
   }
 
-  const companies = await rest('hosting_companies?select=id,slug,name,overall_rating,datacenter_location,year_founded,corporate_group,website,description,description_editorial,technologies,uptime_guarantee,has_ssl_free,has_migration_free,contact_phone,contact_email,contact_address,updated_at,fecha_verificacion,is_verified,is_curated,country&is_verified=eq.true&country=eq.CL&order=overall_rating.desc.nullslast');
+  const companies = withoutSuspended(await rest('hosting_companies?select=id,slug,name,overall_rating,datacenter_location,year_founded,corporate_group,website,description,description_editorial,technologies,uptime_guarantee,has_ssl_free,has_migration_free,contact_phone,contact_email,contact_address,updated_at,fecha_verificacion,is_verified,is_curated,country&is_verified=eq.true&country=eq.CL&order=overall_rating.desc.nullslast'));
   const plans = await rest('hosting_plans?select=company_id,name,price_monthly,storage_gb,bandwidth,domains_allowed,features');
   let reviews = [];
   try {
-    reviews = await rest('reviews?select=provider_slug,author_name,rating,comment,created_at&status=eq.approved&order=created_at.desc');
+    reviews = (await rest('reviews?select=provider_slug,author_name,rating,comment,created_at&status=eq.approved&order=created_at.desc')).filter((r) => !isSuspended(r.provider_slug));
   } catch { /* tabla opcional */ }
 
   const plansByCompany = new Map();
@@ -189,6 +190,7 @@ ${['hostgator','bluehost','godaddy','hostingcl','planetahosting','fasthosting','
 
 ## Reseñas editoriales por proveedor (/resenas/)
 ${['hostingplus','ecohosting','1hosting','hostgator','hostname','bluehost','donweb','godaddy','powerhost','hostingcl','bluehosting']
+  .filter(slug => !isSuspended(slug))
   .map(slug => `- Reseña ${slug} — ${SITE}/resenas/${slug}`).join('\n')}
 
 
@@ -212,7 +214,7 @@ ${['hostingplus','ecohosting','1hosting','hostgator','hostname','bluehost','donw
   const latamSummary = [];
   for (const c of LATAM) {
     try {
-      const rows = await rest(`hosting_companies?select=slug,name,legal_name,website,datacenter_location,technologies,contact_phone,contact_address,country,is_verified,is_curated,updated_at,fecha_verificacion&is_verified=eq.true&country=eq.${c.code}&order=is_curated.desc,name.asc`);
+      const rows = withoutSuspended(await rest(`hosting_companies?select=slug,name,legal_name,website,datacenter_location,technologies,contact_phone,contact_address,country,is_verified,is_curated,updated_at,fecha_verificacion&is_verified=eq.true&country=eq.${c.code}&order=is_curated.desc,name.asc`));
       const { datacenterLocalStatus } = await import('./lib/dc-local.mjs');
       const proveedores = rows.map((r) => ({
         nombre: r.name,

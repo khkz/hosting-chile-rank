@@ -120,7 +120,7 @@ const Rank: React.FC<{ n: number; className?: string }> = ({ n, className }) => 
 const ChileComparisonTable: React.FC<ChileComparisonTableProps> = ({ providers, reviewedAt, year }) => (
   <Section
     id="comparativa"
-    title={`Comparativa de los 5 mejores hosting de Chile en ${year}`}
+    title={`Comparativa de los ${providers.length} mejores hosting de Chile en ${year}`}
     lead={
       <>
         Notas y velocidad revisadas el{' '}

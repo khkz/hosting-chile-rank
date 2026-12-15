@@ -33,6 +33,8 @@ import { useReviewStatsForSlug } from '@/hooks/useReviewStats';
 import { useLatestBenchmarkForCompany } from '@/hooks/useProviderScore';
 import { isHiddenProvider } from '@/lib/providerLinks';
 import { formatDataDate, formatScore, isoDate } from '@/lib/format';
+import { isSuspendedProvider } from '@/config/suspendedProviders';
+import NotFoundNoindex from '@/components/NotFoundNoindex';
 
 type PlanFeatures = HostingCompanyData['plans'][number]['features'];
 
@@ -56,6 +58,7 @@ const CatalogoDetalle = () => {
   const { data: bench } = useLatestBenchmarkForCompany(company?.id);
 
   useEffect(() => {
+    if (isSuspendedProvider(slug)) return; // suspendido: se muestra la página de no encontrado
     if (slug && isHiddenProvider(slug, null)) { navigate('/catalogo', { replace: true }); return; }
     if (!isLoading && !company && slug) navigate('/catalogo', { replace: true });
   }, [company, navigate, slug, isLoading]);
@@ -70,6 +73,8 @@ const CatalogoDetalle = () => {
     () => buildCatalogoSeo({ company, slug, minPrice, userReviews }),
     [company, slug, minPrice, userReviews],
   );
+
+  if (isSuspendedProvider(slug)) return <NotFoundNoindex />;
 
   if (isLoading) {
     return (

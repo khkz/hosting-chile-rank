@@ -11,6 +11,7 @@ import RankingHeader from '@/components/hubs/RankingHeader';
 import { useAuth } from '@/providers/AuthProvider';
 import { formatInteger } from '@/lib/format';
 import { toast } from 'sonner';
+import { isSuspendedProvider } from '@/config/suspendedProviders';
 
 /**
  * /certificaciones con la cabecera de la familia «ranking». Sin el menú de
@@ -58,7 +59,7 @@ export default function Certificaciones() {
         .eq('status', 'active')
         .order('position', { ascending: true });
       if (error) throw error;
-      return data;
+      return (data ?? []).filter((cert) => !isSuspendedProvider(cert.hosting_companies?.slug));
     },
   });
 

@@ -20,12 +20,15 @@ import { useCatalogCompany } from '@/components/ficha/providerQueries';
 import { hostingData, RESENA_TO_CATALOG } from '@/components/ficha/resenaData';
 import { useLatestBenchmarkForCompany } from '@/hooks/useProviderScore';
 import { formatDataDate, isoDate } from '@/lib/format';
+import { isSuspendedProvider } from '@/config/suspendedProviders';
 
 const linkClass = 'font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink';
 
 const Resena = () => {
   const { slug } = useParams();
-  const hosting = slug && hostingData[slug] ? hostingData[slug] : null;
+  // Las reseñas de proveedores suspendidos no se muestran.
+  const suspended = !!slug && isSuspendedProvider(RESENA_TO_CATALOG[slug] ?? slug);
+  const hosting = slug && !suspended && hostingData[slug] ? hostingData[slug] : null;
   // Solo pares reseña-ficha comprobados; sin par seguro no se cuelga el desglose de otra empresa.
   const catalogSlug = slug ? RESENA_TO_CATALOG[slug] ?? null : null;
   const { data: company, isLoading } = useCatalogCompany(hosting ? catalogSlug : null);

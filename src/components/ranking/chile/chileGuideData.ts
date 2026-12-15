@@ -1,6 +1,7 @@
 import { Clock, Zap, Headphones, Shield, MapPin, AlertTriangle, type LucideIcon } from 'lucide-react';
 import { getComplaintInfo, type ComplaintInfo } from '@/services/hostingComplaints';
 import { CURRENT_YEAR } from '@/utils/dateHelpers';
+import { isSuspendedProvider } from '@/config/suspendedProviders';
 
 /**
  * Datos de la guía /mejor-hosting-chile-2026, movidos sin cambios desde la
@@ -131,7 +132,8 @@ export const hostingProviders: ChileGuideProvider[] = [
     asn: "AS52368",
     complaints: getComplaintInfo("AS52368")
   }
-];
+// Los proveedores suspendidos (src/config/suspendedProviders) no entran en la guía.
+].filter((p) => !isSuspendedProvider(p.slug));
 
 export interface ChileCriterion {
   icon: LucideIcon;

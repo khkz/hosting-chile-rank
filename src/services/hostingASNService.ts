@@ -1,3 +1,4 @@
+import { isSuspendedProvider } from '@/config/suspendedProviders';
 
 /**
  * Service to connect ASN data with hosting company information
@@ -63,7 +64,8 @@ const knownHostingASNs: HostingASNMapping[] = [
     companyRating: 3.7,
     companyUrl: 'https://www.opencloud.cl'
   }
-];
+  // Los proveedores suspendidos no se enlazan desde las páginas de ASN.
+].filter((m) => !isSuspendedProvider(m.companySlug));
 
 /**
  * Get hosting company information from ASN

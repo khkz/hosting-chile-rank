@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { getActiveCountryCode } from '@/lib/country';
 import { filterVisibleProviders, isHiddenProvider } from '@/lib/providerLinks';
+import { excludeSuspended } from '@/config/suspendedProviders';
 
 /**
  * Datos de las páginas de comparación (A vs B, alternativas, migrar y /vs).
@@ -71,11 +72,13 @@ export const useCompaniesBySlug = (slugs: string[], enabled = true) => {
     enabled: enabled && slugs.length > 0,
     staleTime: 15 * 60 * 1000,
     queryFn: async (): Promise<CompareCompany[]> => {
-      const { data, error } = await supabase
-        .from('hosting_companies')
-        .select(FIELDS)
-        .eq('country', getActiveCountryCode())
-        .in('slug', slugs);
+      const { data, error } = await excludeSuspended(
+        supabase
+          .from('hosting_companies')
+          .select(FIELDS)
+          .eq('country', getActiveCountryCode())
+          .in('slug', slugs),
+      );
       if (error) throw error;
       return ((data ?? []) as unknown as Record<string, unknown>[]).map(toCompany);
     },
@@ -89,12 +92,14 @@ export const useCuratedLeaders = (enabled = true) =>
     enabled,
     staleTime: 15 * 60 * 1000,
     queryFn: async (): Promise<CompareCompany[]> => {
-      const { data, error } = await supabase
-        .from('hosting_companies')
-        .select(FIELDS)
-        .eq('country', getActiveCountryCode())
-        .eq('is_verified', true)
-        .eq('is_curated', true)
+      const { data, error } = await excludeSuspended(
+        supabase
+          .from('hosting_companies')
+          .select(FIELDS)
+          .eq('country', getActiveCountryCode())
+          .eq('is_verified', true)
+          .eq('is_curated', true),
+      )
         .order('overall_rating', { ascending: false })
         .limit(6);
       if (error) throw error;
@@ -146,11 +151,13 @@ export const useCountryPair = (countryCode: string | null, a: string, b: string)
     enabled: !!countryCode && !!a && !!b,
     staleTime: 15 * 60 * 1000,
     queryFn: async (): Promise<CountryPairCompany[]> => {
-      const { data } = await supabase
-        .from('hosting_companies')
-        .select('slug,name,legal_name,datacenter_location,year_founded,corporate_group,contact_phone,contact_address,technologies,updated_at')
-        .eq('country', countryCode as string)
-        .in('slug', [a, b]);
+      const { data } = await excludeSuspended(
+        supabase
+          .from('hosting_companies')
+          .select('slug,name,legal_name,datacenter_location,year_founded,corporate_group,contact_phone,contact_address,technologies,updated_at')
+          .eq('country', countryCode as string)
+          .in('slug', [a, b]),
+      );
       return ((data ?? []) as unknown as CountryPairCompany[]).map((c) => ({
         ...c,
         technologies: Array.isArray(c.technologies) ? c.technologies : null,

@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { withoutSuspended, isSuspendedDomain } from './lib/suspended-providers.mjs';
 const require = createRequire(import.meta.url);
 const providers = require('./providers.json');
 
@@ -21,7 +22,8 @@ async function fetchVerifiedCompanySlugs() {
       headers: { apikey: ANON, Authorization: `Bearer ${ANON}` },
     });
     if (!res.ok) return [];
-    const data = await res.json();
+    // Proveedores suspendidos: fuera de todos los sitemaps.
+    const data = withoutSuspended(await res.json());
     console.log(`📦 ${data.length} empresas verificadas para /catalogo/`);
     return data;
   } catch (e) {
@@ -39,7 +41,7 @@ async function fetchCountryProviders() {
         headers: { apikey: ANON, Authorization: `Bearer ${ANON}` },
       });
       if (!res.ok) continue;
-      const data = await res.json();
+      const data = withoutSuspended(await res.json());
       for (const r of data) out.push({ country: cslug, slug: r.slug, updated_at: r.updated_at });
       console.log(`🌎 ${data.length} fichas ${code}`);
     } catch (e) {
@@ -148,6 +150,7 @@ const generateMainSitemap = (companySlugs = [], countryProviders = []) => {
 
   // Páginas "VS" de proveedores (comparativas internas anti-fake legacy)
   const providerUrls = providers
+    .filter((p) => !isSuspendedDomain(p))
     .map(slug => urlTag(`${ROOT}/comparativa/${slug}`, '0.7', 'weekly'))
     .join('');
 

@@ -1,18 +1,22 @@
-// All verified+curated catalog slugs (kept in sync with hosting_companies)
-export const ALL_CATALOG_SLUGS = [
+import { isSuspendedProvider } from '@/config/suspendedProviders';
+
+// All verified+curated catalog slugs (kept in sync with hosting_companies).
+// Los proveedores suspendidos (src/config/suspendedProviders) se descartan aquí,
+// así que no generan comparativas, alternativas ni guías de migración.
+export const ALL_CATALOG_SLUGS: readonly string[] = [
   'hostingplus','ecohosting','powerhost','hostgator','bluehost','cloudhosting',
   '1hosting-cl','fullhosting','prohosting','hn','hostingcl','fasthosting',
   'hosting24','planetahosting','inc-cl','webhosting','smarthost','godaddy','hostingchile'
-] as const;
+].filter((s) => !isSuspendedProvider(s));
 
 export const ANCHOR_HOSTINGPLUS = 'hostingplus';
 export const ANCHOR_ECOHOSTING = 'ecohosting';
 export const ANCHORS = [ANCHOR_HOSTINGPLUS, ANCHOR_ECOHOSTING] as const;
 
 // Competitors targeted by /migrar-de/:slug landings
-export const MIGRATION_COMPETITORS = [
+export const MIGRATION_COMPETITORS: readonly string[] = [
   'hostgator','bluehost','godaddy','hostingcl','planetahosting','fasthosting','cloudhosting','webhosting'
-] as const;
+].filter((s) => !isSuspendedProvider(s));
 
 export interface VsPair {
   pair: string;          // url segment: "a-vs-b"

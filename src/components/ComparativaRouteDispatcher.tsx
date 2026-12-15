@@ -2,6 +2,8 @@ import React from 'react';
 import { useParams } from 'react-router-dom';
 import VsAliasRedirect from './VsAliasRedirect';
 import ComparativaVs from '@/pages/ComparativaVs';
+import NotFoundNoindex from '@/components/NotFoundNoindex';
+import { pairHasSuspendedProvider } from '@/config/suspendedProviders';
 
 /**
  * /comparativa/:pair
@@ -10,6 +12,8 @@ import ComparativaVs from '@/pages/ComparativaVs';
  */
 const ComparativaRouteDispatcher: React.FC = () => {
   const { rival } = useParams<{ rival: string }>();
+  // Comparativas con un proveedor suspendido: no encontrado y sin indexar.
+  if (pairHasSuspendedProvider(rival)) return <NotFoundNoindex />;
   if (rival && rival.includes('-vs-')) return <ComparativaVs />;
   return <VsAliasRedirect />;
 };

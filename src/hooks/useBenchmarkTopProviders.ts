@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { isSuspendedProvider, SUSPENDED_PROVIDER_SLUGS } from '@/config/suspendedProviders';
 
 export interface TopProvider {
   company_id: string;
@@ -33,9 +34,13 @@ export const useBenchmarkTopProviders = (limit = 3) => {
         )
         .eq("run_id", runId)
         .order("composite_score", { ascending: false, nullsFirst: false })
-        .limit(limit);
+        // Se piden de más para que, al quitar suspendidos, sigan quedando `limit`.
+        .limit(limit + SUSPENDED_PROVIDER_SLUGS.length);
 
-      return (data ?? []).map((r: any) => ({
+      return (data ?? [])
+        .filter((r: any) => !isSuspendedProvider(r.hosting_companies?.slug))
+        .slice(0, limit)
+        .map((r: any) => ({
         company_id: r.company_id,
         name: r.hosting_companies?.name ?? "—",
         slug: r.hosting_companies?.slug ?? "",

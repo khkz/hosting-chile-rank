@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { withoutSuspended } from "../_shared/suspendedProviders.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -15,7 +16,7 @@ Deno.serve(async (req) => {
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, supabaseKey);
 
-    const { data: companies, error } = await supabase
+    const { data: allCompanies, error } = await supabase
       .from("hosting_companies")
       .select(`
         name, slug, website, overall_rating, speed_rating, support_rating, price_rating,
@@ -28,6 +29,8 @@ Deno.serve(async (req) => {
       .order("overall_rating", { ascending: false });
 
     if (error) throw error;
+    // Proveedores suspendidos: fuera del listado.
+    const companies = withoutSuspended(allCompanies);
 
     const now = new Date().toISOString().split("T")[0];
     const independents = (companies || []).filter(c => c.is_independent);

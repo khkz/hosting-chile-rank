@@ -14,6 +14,7 @@ import { toast } from '@/hooks/use-toast';
 import { Download, MessageSquare, ShieldCheck } from 'lucide-react';
 import ReclamoForm, { type CompanyOption, type ComplaintPayload } from '@/components/marco/reclamos/ReclamoForm';
 import ReclamoCard, { type PublicComplaint } from '@/components/marco/reclamos/ReclamoCard';
+import { excludeSuspended, isSuspendedProvider } from '@/config/suspendedProviders';
 
 const Reclamos = () => {
   const activeCountry = getActiveCountryCode();
@@ -24,10 +25,12 @@ const Reclamos = () => {
   const { data: companies } = useQuery({
     queryKey: ['companies-for-complaints', activeCountry, includeLatam],
     queryFn: async () => {
-      let q = supabase
-        .from('hosting_companies')
-        .select('id, name, slug, country')
-        .eq('is_verified', true)
+      let q = excludeSuspended(
+        supabase
+          .from('hosting_companies')
+          .select('id, name, slug, country')
+          .eq('is_verified', true),
+      )
         .order('country')
         .order('name');
       if (!includeLatam) q = q.eq('country', activeCountry);
@@ -49,7 +52,10 @@ const Reclamos = () => {
         .limit(50);
       // Un error de lectura no es "no hay reclamos": se lanza para mostrar el aviso de error.
       if (error) throw error;
-      return (data ?? []) as unknown as PublicComplaint[];
+      // Los reclamos sobre proveedores suspendidos no se listan.
+      return ((data ?? []) as unknown as PublicComplaint[]).filter(
+        (c) => !isSuspendedProvider(c.hosting_companies?.slug),
+      );
     },
   });
 

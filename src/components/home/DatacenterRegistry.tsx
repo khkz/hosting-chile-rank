@@ -1,6 +1,7 @@
 import React from 'react';
 import { BadgeCheck, ChevronDown, ExternalLink, EyeOff, Globe2, MessageSquare } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { isSuspendedProviderName } from '@/config/suspendedProviders';
 import {
   certifiedOperators,
   rankingHosts,
@@ -41,6 +42,8 @@ function operatorScore(nivel: string): number {
   return s;
 }
 
+// Los proveedores suspendidos (src/config/suspendedProviders) no se listan.
+const visibleHosts = rankingHosts.filter((h) => !isSuspendedProviderName(h.nombre));
 const rankedOperators = [...certifiedOperators].sort((a, b) => operatorScore(b.nivel) - operatorScore(a.nivel));
 
 const sourceLink =
@@ -108,7 +111,7 @@ export const OperatorsFold: React.FC = () => (
 
 /** Datacenter que declara cada proveedor del ranking: tabla en escritorio, lista en móvil. */
 export const HostsFold: React.FC = () => (
-  <Fold title="¿Qué datacenter usa cada proveedor?" summary={`${rankingHosts.length} proveedores, con su fuente pública`}>
+  <Fold title="¿Qué datacenter usa cada proveedor?" summary={`${visibleHosts.length} proveedores, con su fuente pública`}>
     <p className="measure mb-4 text-base text-ink-2 md:text-[15px]">
       Estado según fuentes públicas del propio proveedor. Cuando el proveedor no transparenta operador o certificación,
       lo marcamos como autodeclarado o «no divulga».
@@ -125,7 +128,7 @@ export const HostsFold: React.FC = () => (
         </tr>
       </thead>
       <tbody>
-        {rankingHosts.map((h) => (
+        {visibleHosts.map((h) => (
           <tr key={h.nombre} className="border-b border-rule align-top">
             <th scope="row" className="whitespace-nowrap py-3 pr-4 font-semibold text-ink">{h.nombre}</th>
             <td className="py-3 pr-4 text-ink-2">{h.dc_declarado ?? 'Sin dato'}</td>
@@ -142,7 +145,7 @@ export const HostsFold: React.FC = () => (
     </table>
 
     <ul className="divide-y divide-rule border-y-2 border-ink md:hidden">
-      {rankingHosts.map((h) => (
+      {visibleHosts.map((h) => (
         <li key={h.nombre} className="py-4">
           <p className="font-semibold text-ink">{h.nombre}</p>
           <dl className="mt-1 space-y-0.5 text-base text-ink-2">

@@ -19,6 +19,8 @@ import {
   ANCHOR_HOSTINGPLUS, ANCHOR_ECOHOSTING, MIGRATION_COMPETITORS,
 } from '@/lib/vsPairs';
 import { getProviderLink } from '@/lib/providerLinks';
+import { isSuspendedProvider } from '@/config/suspendedProviders';
+import NotFoundNoindex from '@/components/NotFoundNoindex';
 
 const ORIGIN = 'https://eligetuhosting.cl';
 
@@ -41,6 +43,7 @@ const AlternativasA: React.FC = () => {
   const targetQ = useCompaniesBySlug(slug ? [slug] : [], valid);
   const leadersQ = useCuratedLeaders(valid);
 
+  if (isSuspendedProvider(slug)) return <NotFoundNoindex />;
   if (!slug || !valid) return <Navigate to="/catalogo" replace />;
   if (targetQ.isLoading || leadersQ.isLoading) return <LoadingShell />;
   const target = targetQ.data?.find((c) => c.slug === slug) ?? null;

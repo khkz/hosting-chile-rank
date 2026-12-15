@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { ReputationCard } from './ReputationCard';
 import { Card } from '@/components/ui/card';
+import { excludeSuspended, isSuspendedProvider } from '@/config/suspendedProviders';
 
 interface Props {
   slug: string;
@@ -16,6 +17,7 @@ export function ReputationBySlug({ slug, fallbackName }: Props) {
   const { data, isLoading } = useQuery({
     queryKey: ['company-by-slug', slug, fallbackName],
     queryFn: async () => {
+      if (isSuspendedProvider(slug)) return null;
       const { data: bySlug } = await supabase
         .from('hosting_companies')
         .select('id, name')
@@ -24,13 +26,14 @@ export function ReputationBySlug({ slug, fallbackName }: Props) {
         .eq('is_curated', true)
         .maybeSingle();
       if (bySlug) return bySlug;
-      const { data: byName } = await supabase
-        .from('hosting_companies')
-        .select('id, name')
-        .ilike('name', `%${fallbackName}%`)
-        .eq('is_verified', true)
-        .eq('is_curated', true)
-        .maybeSingle();
+      const { data: byName } = await excludeSuspended(
+        supabase
+          .from('hosting_companies')
+          .select('id, name')
+          .ilike('name', `%${fallbackName}%`)
+          .eq('is_verified', true)
+          .eq('is_curated', true),
+      ).maybeSingle();
       return byName ?? null;
     },
   });

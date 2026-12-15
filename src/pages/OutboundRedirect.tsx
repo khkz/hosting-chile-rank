@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { useParams, Link } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { Loader2 } from 'lucide-react';
+import { isSuspendedProvider } from '@/config/suspendedProviders';
 
 const isValidUrl = (u: string | null | undefined) => {
   if (!u) return false;
@@ -23,7 +24,8 @@ const OutboundRedirect: React.FC = () => {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      if (!slug) return setNotFound(true);
+      // Proveedor suspendido: no se consulta la base ni se redirige a ningún sitio.
+      if (!slug || isSuspendedProvider(slug)) return setNotFound(true);
       const { data, error } = await supabase
         .from('hosting_companies')
         .select('name, website')

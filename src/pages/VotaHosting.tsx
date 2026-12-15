@@ -16,6 +16,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { functionErrorText } from '@/lib/functionError';
 import RatingField from '@/components/marco/votacion/RatingField';
 import VotaAside from '@/components/marco/votacion/VotaAside';
+import { isSuspendedProviderName } from '@/config/suspendedProviders';
 
 // Esquema de validación para el formulario
 const formSchema = z
@@ -57,7 +58,7 @@ const proveedoresHosting = [
   "DonWeb",
   "GoDaddy",
   "Otro"
-];
+].filter((nombre) => !isSuspendedProviderName(nombre));
 
 const RATINGS = [
   { name: 'calificacionGeneral', label: 'Experiencia general' },

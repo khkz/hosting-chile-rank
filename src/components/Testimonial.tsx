@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import Section from '@/components/system/Section';
 import { ProvenanceTag, type Provenance } from '@/components/data/Provenance';
 import { ReviewModal } from '@/components/reviews/ReviewModal';
+import { excludeSuspended } from '@/config/suspendedProviders';
 
 interface CompanyRow {
   name: string;
@@ -77,13 +78,15 @@ const Testimonial = () => {
   const { data: top5, isLoading } = useQuery({
     queryKey: ['reputacion-verificada-top5'],
     queryFn: async () => {
-      const { data } = await supabase
-        .from('hosting_companies')
-        .select('name, slug, logo_url, ranking_position, datacenter_location, foundation_year, year_founded, is_independent, corporate_group, has_migration_free, has_ssl_free, uptime_guarantee, ranking_features, ranking_badges, technologies')
-        .eq('country', getActiveCountryCode())
-        .eq('is_verified', true)
-        .eq('is_curated', true)
-        .not('ranking_position', 'is', null)
+      const { data } = await excludeSuspended(
+        supabase
+          .from('hosting_companies')
+          .select('name, slug, logo_url, ranking_position, datacenter_location, foundation_year, year_founded, is_independent, corporate_group, has_migration_free, has_ssl_free, uptime_guarantee, ranking_features, ranking_badges, technologies')
+          .eq('country', getActiveCountryCode())
+          .eq('is_verified', true)
+          .eq('is_curated', true)
+          .not('ranking_position', 'is', null),
+      )
         .order('ranking_position', { ascending: true })
         .limit(5);
       return (data ?? []) as unknown as CompanyRow[];
@@ -94,11 +97,13 @@ const Testimonial = () => {
   const { data: companies, isLoading: loadingCompanies } = useQuery({
     queryKey: ['verified-companies-logos'],
     queryFn: async () => {
-      const { data } = await supabase
-        .from('hosting_companies')
-        .select('name, slug, logo_url')
-        .eq('country', getActiveCountryCode())
-        .eq('is_verified', true)
+      const { data } = await excludeSuspended(
+        supabase
+          .from('hosting_companies')
+          .select('name, slug, logo_url')
+          .eq('country', getActiveCountryCode())
+          .eq('is_verified', true),
+      )
         .order('overall_rating', { ascending: false })
         .limit(8);
       return data ?? [];

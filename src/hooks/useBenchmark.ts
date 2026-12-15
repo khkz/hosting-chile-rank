@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { isSuspendedProvider } from '@/config/suspendedProviders';
 
 export interface BenchmarkRow {
   id: string;
@@ -57,7 +58,11 @@ export const useLatestBenchmark = () => {
         .eq("run_id", run.id)
         .order("composite_score", { ascending: false, nullsFirst: false });
 
-      return { run, results: (results as unknown as BenchmarkRow[]) ?? [] };
+      // Los proveedores suspendidos no aparecen en el benchmark público.
+      const visible = ((results as unknown as BenchmarkRow[]) ?? []).filter(
+        (r) => !isSuspendedProvider(r.hosting_companies?.slug),
+      );
+      return { run, results: visible };
     },
     staleTime: 5 * 60 * 1000,
   });

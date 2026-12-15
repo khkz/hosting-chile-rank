@@ -17,6 +17,7 @@ import { buildHtml, esc } from './lib/shell.mjs';
 import { hasLocalDatacenter } from './lib/dc-local.mjs';
 import { classifyDc, rankProvidersByDcTier } from './lib/dc-tier.mjs';
 import { COUNTRY_CONTENT } from '../src/data/countryContent.mjs';
+import { withoutSuspended } from './lib/suspended-providers.mjs';
 
 
 const SB_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || 'https://oegvwjxrlmtwortyhsrv.supabase.co';
@@ -52,7 +53,7 @@ async function fetchProviders(code) {
   });
   if (!res.ok) return [];
   // El slug forma parte de rutas de archivo: solo letras, números y guiones.
-  return (await res.json()).filter((p) => typeof p.slug === 'string' && /^[a-z0-9][a-z0-9-]{0,80}$/.test(p.slug));
+  return withoutSuspended(await res.json()).filter((p) => typeof p.slug === 'string' && /^[a-z0-9][a-z0-9-]{0,80}$/.test(p.slug));
 }
 
 const hasLocalDc = (cslug, s) => hasLocalDatacenter(cslug, s);

@@ -12,6 +12,7 @@ import fs from 'node:fs/promises';
 import { buildHtml } from './lib/shell.mjs';
 import { hasLocalDatacenter } from './lib/dc-local.mjs';
 import { buildSalesBody } from './lib/sales-body.mjs';
+import { withoutSuspended } from './lib/suspended-providers.mjs';
 
 const SB_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || 'https://oegvwjxrlmtwortyhsrv.supabase.co';
 const SB_KEY = process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9lZ3Z3anhybG10d29ydHloc3J2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDY0NjA4NzEsImV4cCI6MjA2MjAzNjg3MX0.ruA3v0xiTGgH2vubqAnWPgbvwSOlaVp7Oc0e2YeZq4M';
@@ -33,7 +34,7 @@ async function sb(path) {
 async function run() {
   let total = 0;
   for (const [cslug, meta] of Object.entries(COUNTRIES)) {
-    const companies = await sb(`hosting_companies?select=id,slug,name,country,website,legal_name,corporate_group,datacenter_location,year_founded,technologies,contact_phone,contact_email,editorial_summary,fuentes,fecha_verificacion,updated_at&country=eq.${meta.code}&is_verified=eq.true&limit=999`);
+    const companies = withoutSuspended(await sb(`hosting_companies?select=id,slug,name,country,website,legal_name,corporate_group,datacenter_location,year_founded,technologies,contact_phone,contact_email,editorial_summary,fuentes,fecha_verificacion,updated_at&country=eq.${meta.code}&is_verified=eq.true&limit=999`));
     if (!companies.length) { console.log(`⚠️  ${meta.code}: 0 proveedores`); continue; }
     const ids = companies.map(c => `"${c.id}"`).join(',');
     const [checks, complaints, plans] = await Promise.all([

@@ -8,6 +8,7 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { clientIp, dailyIpLimitExceeded, rateLimited, rateLimitResponse } from "../_shared/security.ts";
+import { withoutSuspended } from "../_shared/suspendedProviders.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -78,7 +79,8 @@ async function loadProviders(supabase: any, country: string) {
   ]);
   if (top.error && rest.error) return [];
   const bySlug = new Map<string, any>();
-  for (const c of [...(top.data ?? []), ...(rest.data ?? [])]) {
+  // Proveedores suspendidos: no entran en el contexto del asesor.
+  for (const c of withoutSuspended<any>([...(top.data ?? []), ...(rest.data ?? [])])) {
     if (c?.slug && !bySlug.has(c.slug)) bySlug.set(c.slug, c);
   }
   const ordered = [

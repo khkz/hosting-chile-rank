@@ -3,6 +3,7 @@
 // missing fields cause the corresponding block to be omitted.
 import { esc } from './shell.mjs';
 import { hasLocalDatacenter } from './dc-local.mjs';
+import { isSuspended } from './suspended-providers.mjs';
 
 
 function fmtDate(d) { return d ? String(d).slice(0, 10) : null; }
@@ -127,7 +128,7 @@ const HIDDEN_SLUGS = new Set(['hosting24', 'hostengine', 'masternet', 'chileinte
 
 function alternativesBlock({ c, others, meta, urlBase, dcLocalOf }) {
   const list = others
-    .filter(o => o.slug !== c.slug && !HIDDEN_SLUGS.has(String(o.slug || '').toLowerCase()))
+    .filter(o => o.slug !== c.slug && !HIDDEN_SLUGS.has(String(o.slug || '').toLowerCase()) && !isSuspended(o.slug))
     .sort((a, b) => {
       const la = dcLocalOf(a) ? 0 : 1;
       const lb = dcLocalOf(b) ? 0 : 1;

@@ -11,6 +11,7 @@ import { spawn } from 'node:child_process';
 import { mkdir, writeFile, access } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { withoutSuspended } from './lib/suspended-providers.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -111,7 +112,8 @@ async function fetchCatalogSlugs() {
       headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, Prefer: 'count=exact' },
     });
     if (!res.ok) return [];
-    const data = await res.json();
+    // Proveedores suspendidos: no se prerenderiza ninguna de sus páginas.
+    const data = withoutSuspended(await res.json());
     console.log(`[prerender] ${data.length} slugs verificados (CL) desde Supabase`);
     return data.map(r => r.slug);
   } catch (e) {
@@ -130,7 +132,7 @@ async function fetchCountryProviderRoutes() {
         headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` },
       });
       if (!res.ok) continue;
-      const data = await res.json();
+      const data = withoutSuspended(await res.json());
       for (const r of data) routes.push(`/${slug}/${r.slug}`);
       console.log(`[prerender] ${data.length} fichas ${code}`);
     } catch (e) {

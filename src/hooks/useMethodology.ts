@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { getActiveCountryCode } from '@/lib/country';
+import { excludeSuspended } from '@/config/suspendedProviders';
 
 export function useLatestMethodology() {
   return useQuery({
@@ -35,14 +36,16 @@ export function useTopProviderBreakdown() {
   return useQuery({
     queryKey: ["methodology", "top-breakdown"],
     queryFn: async () => {
-      const { data: companies } = await supabase
-        .from("hosting_companies")
-        .select(
-          "id,name,slug,overall_rating,speed_rating,support_rating,price_rating,logo_url"
-        )
-        .eq('country', getActiveCountryCode())
-        .eq("is_verified", true)
-        .eq("is_curated", true)
+      const { data: companies } = await excludeSuspended(
+        supabase
+          .from("hosting_companies")
+          .select(
+            "id,name,slug,overall_rating,speed_rating,support_rating,price_rating,logo_url"
+          )
+          .eq('country', getActiveCountryCode())
+          .eq("is_verified", true)
+          .eq("is_curated", true),
+      )
         .order("overall_rating", { ascending: false })
         .limit(1);
 
