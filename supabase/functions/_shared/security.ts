@@ -126,7 +126,18 @@ export async function ipHash(req: Request, scope: string): Promise<string> {
  */
 // deno-lint-ignore no-explicit-any
 export async function dailyIpLimitExceeded(admin: any, req: Request, scope: string, max: number): Promise<boolean> {
-  const key = `${scope}:${await ipHash(req, scope)}`;
+  return dailyKeyLimitExceeded(admin, `${scope}:${await ipHash(req, scope)}`, max);
+}
+
+/**
+ * Tope diario total de un ámbito, sumando a todos los visitantes. Acota el gasto
+ * de un servicio de pago aunque el llamante cambie de IP o falsee su cabecera.
+ */
+export function dailyGlobalLimitExceeded(admin: any, scope: string, max: number): Promise<boolean> {
+  return dailyKeyLimitExceeded(admin, `${scope}:global`, max);
+}
+
+async function dailyKeyLimitExceeded(admin: any, key: string, max: number): Promise<boolean> {
   const today = new Date().toISOString().slice(0, 10);
   const { data } = await admin
     .from("seo_audit_rate_limit")
