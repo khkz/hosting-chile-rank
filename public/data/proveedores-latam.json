@@ -3052,16 +3052,16 @@
       "slug": "databyte",
       "nota": null,
       "precio_desde_clp": null,
-      "datacenter": "Datacenter propio Tier II, Providencia (uptime 99,97%)",
-      "fundado": null,
+      "datacenter": "Datacenter propio, Providencia",
+      "fundado": 2009,
       "grupo_corporativo": null,
       "verificado": true,
       "curado": false,
       "url_ficha": "https://eligetuhosting.cl/catalogo/databyte",
       "url_sitio": "https://www.databyte.cl",
-      "fecha_actualizacion": "2026-06-20T22:09:27.173963+00:00",
+      "fecha_actualizacion": "2026-12-29",
       "pais": "CL",
-      "datacenter_local": false
+      "datacenter_local": true
     },
     {
       "nombre": "GTD",
