@@ -5,7 +5,7 @@
   "licencia": "CC-BY-4.0",
   "licencia_url": "https://creativecommons.org/licenses/by/4.0/deed.es",
   "atribucion_requerida": "Fuente: EligeTuHosting.cl (https://eligetuhosting.cl)",
-  "fecha_generacion": "2026-12-29T13:49:22.849Z",
+  "fecha_generacion": "2026-12-30T13:00:33.038Z",
   "total_proveedores": 110,
   "proveedores": [
     {
@@ -1311,6 +1311,20 @@
       "fecha_actualizacion": null
     },
     {
+      "nombre": "Databyte",
+      "slug": "databyte",
+      "nota": null,
+      "precio_desde_clp": null,
+      "datacenter": "Datacenter propio, Providencia",
+      "fundado": 2009,
+      "grupo_corporativo": null,
+      "verificado": true,
+      "curado": false,
+      "url_ficha": "https://eligetuhosting.cl/catalogo/databyte",
+      "url_sitio": "https://www.databyte.cl",
+      "fecha_actualizacion": "2026-12-29"
+    },
+    {
       "nombre": "Creattiva Datacenter",
       "slug": "creattiva",
       "nota": null,
@@ -1337,20 +1351,6 @@
       "url_ficha": "https://eligetuhosting.cl/catalogo/dalehosting",
       "url_sitio": "https://dalehosting.cl",
       "fecha_actualizacion": null
-    },
-    {
-      "nombre": "Databyte",
-      "slug": "databyte",
-      "nota": null,
-      "precio_desde_clp": null,
-      "datacenter": "Datacenter propio, Providencia",
-      "fundado": 2009,
-      "grupo_corporativo": null,
-      "verificado": true,
-      "curado": false,
-      "url_ficha": "https://eligetuhosting.cl/catalogo/databyte",
-      "url_sitio": "https://www.databyte.cl",
-      "fecha_actualizacion": "2026-12-29"
     },
     {
       "nombre": "GTD",
